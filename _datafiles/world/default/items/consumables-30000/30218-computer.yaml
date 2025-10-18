@@ -1,0 +1,7 @@
+itemid: 30218
+name: computer
+namesimple: computer
+description: A running computer that you are free to USE. It's logged on and open to the page you need. It needs a password.
+type: object
+subtype: container
+value: 100 

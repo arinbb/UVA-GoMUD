@@ -69,6 +69,7 @@ help:
       - who
       - history
     items:
+      - combine
       - drop
       - drink
       - eat
@@ -189,7 +190,7 @@ command-aliases:
   broadcast:          ['`']
   status:             ['sta', 'stat', 'stats', 'score', 'info']
   inventory:          ['i', 'inv', 'eq']
-  look:               ['l', 'examine']
+  look:               ['l', 'examine', 'read']
   go:                 ['enter']
   experience:         ['exp', 'xp', 'tnl']
   map:                ['m']

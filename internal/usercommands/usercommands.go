@@ -61,6 +61,7 @@ var (
 		`bump`:        {Bump, false, false},
 		`buy`:         {Buy, false, false},
 		`cast`:        {Cast, false, false},
+		`combine`:     {Combine, false, false},
 		`cooldowns`:   {Cooldowns, true, false},
 		`command`:     {Command, false, true}, // Admin only
 		`conditions`:  {Conditions, true, false},
@@ -73,6 +74,7 @@ var (
 		`eat`:         {Eat, false, false},
 		`emote`:       {Emote, true, false},
 		`enchant`:     {Enchant, false, false},
+		`exits`:       {Exits, true, false},
 		`experience`:  {Experience, true, false},
 		`equip`:       {Equip, false, false},
 		`flee`:        {Flee, false, false},
@@ -169,6 +171,7 @@ var (
 		`zone`:        {Zone, false, true}, // Admin only
 		// Special command only used upon creating a new account
 		`start`:     {Start, false, false},
+		`submit`:    {Submit, false, false},
 		`zombieact`: {ZombieAct, false, false},
 	}
 

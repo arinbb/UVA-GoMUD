@@ -1,0 +1,9 @@
+itemid: 30206
+name: bedazzled mask
+namesimple: mask
+description: Just what the weeping Thespian needed. Your ticket to Shannon Library, current residence of the bard himself.
+type: key
+subtype: generic
+uses: 10
+value: 20
+keylockid: 2004-north 

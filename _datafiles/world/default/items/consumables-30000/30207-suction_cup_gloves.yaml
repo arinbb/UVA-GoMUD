@@ -1,0 +1,8 @@
+itemid: 30207
+name: suction cup gloves
+namesimple: gloves
+description: Looks like these gloves could help you climb walls or lift heavy access panels off secret passageways. Or move furniture. Whatever you're up to.
+type: key
+subtype: wearable
+value: 30
+keylockid: 2005-northwest 

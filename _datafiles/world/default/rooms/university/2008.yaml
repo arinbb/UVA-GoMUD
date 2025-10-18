@@ -1,0 +1,68 @@
+roomid: 2008
+zone: University
+title: Steam Tunnels
+mapsymbol: S
+maplegend: Steam
+description: 'You are in the steam tunnels, walking through a pipe with a six foot
+  radius. You hear the hiss and feel the hot breath of the steam as it heats the air
+  to the temperature of a sauna. There is a rhythmic vibration running through the
+  pipes. The sound gets closer. You see a giant Gecko riding a skateboard. Its coming
+  right at you! The gecko pops a wicked ollie into a power slide and screeches to
+  a halt just in front of your toes.  Mutant Gecko says: "Thats a new combo for me!
+  Yo, sometimes its hard to remember how to play, right? You just gotta, like, try,
+  yknow? Easier down here."  You ignore the wisdom of the mutant gecko and look around.  In
+  the corner you see the remnants of former tunnel explorers. A mountain of treasure.
+  A pile of beauties: a pineapple, a rubber chicken, a golf tee, a broken pickaxe,
+  and a plastic trumpet.  You are close to something, you can feel
+  it. You cannot wait to get out of here. It feels like the gecko, or the air itself,
+  is breathing extra hot breath on the back of your neck on purpose. Just to annoy
+  you. To the north, a heavy metal door blocks further progress - it appears to require
+  a special key to open.'
+biome: city
+containers:
+  beach bucket:
+    lock:
+      difficulty: 0
+    items: []
+    gold: 0
+exits:
+  north:
+    roomid: 2009
+    lock:
+      difficulty: 10
+      relockinterval: 1 real minute
+  south:
+    roomid: 2002
+  southeast:
+    roomid: 2005
+  southwest:
+    roomid: 2007
+nouns:
+  hot breath: Always smells like hot dogs.
+  pipes: Large metal pipes that carry steam throughout the university.
+  skateboard: A sick set up. On the bottom of the deck it says, "Shred like you can
+    stick to walls"
+  steam: Hot, hissing steam that makes the air thick and humid.
+  your toes: your toes? Have you not been wearing shoes this whole time? What!? Put
+    some shoes on.
+spawninfo:
+- itemid: 30223
+  respawnrate: 4 rounds
+- itemid: 30224
+  respawnrate: 4 rounds
+- itemid: 30225
+  respawnrate: 4 rounds
+- itemid: 30226
+  respawnrate: 4 rounds
+- itemid: 30227
+  respawnrate: 4 rounds
+- mobid: 1009
+  message: A five-foot tall gecko with slimy skin and scales appears, with sticky
+    feet and gigantic eyes that blink in a way that unsettles you to your core.
+  idlecommands:
+  - say Dang. It's so hot down here.
+  - say It taaakes twoooooo
+  - say That's a new combo for me! Yo, sometimes it's hard to remember how to play,
+    right?
+  - emote pops a wicked ollie into a power slide
+  respawnrate: 15 real minutes

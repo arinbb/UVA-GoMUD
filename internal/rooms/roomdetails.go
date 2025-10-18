@@ -107,10 +107,7 @@ func GetDetails(r *Room, user *users.UserRecord, tinymap ...[]string) RoomTempla
 	//
 	// End Room Alerts
 	//
-	renderNouns := user.HasRolePermission(`room.nouns`)
-	if user.Character.Pet.Exists() && user.Character.HasBuffFlag(buffs.SeeNouns) {
-		renderNouns = true
-	}
+	renderNouns := true // All users can see highlighted nouns
 
 	if len(tinymap) > 0 {
 		desclineWidth := 80 - 7 // 7 is the width of the tinymap
@@ -147,6 +144,11 @@ func GetDetails(r *Room, user *users.UserRecord, tinymap ...[]string) RoomTempla
 		}
 
 		details.Description = strings.Join(roomDesc, "\n")
+	}
+
+	// Apply rainbow effect if user has rainbow-vision buff
+	if user.Character.HasBuffFlag(buffs.RainbowVision) {
+		details.Description = colorpatterns.ApplyColorPattern(details.Description, "rainbow")
 	}
 
 	for mut := range r.ActiveMutators {

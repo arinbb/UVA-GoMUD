@@ -6,6 +6,18 @@ GoMud is an in-development open source MUD (Multi-user Dungeon) game world and l
 
 It ships with a default world to play in, but can be overwritten or modified to build your own world using built-in tools.
 
+# Recent Features
+
+## Admin Feedback System
+- **Submit Command**: Players can use `/submit <message>` to send feedback directly to admin inboxes
+- **Submission Machine**: In-game item that processes player notes and forwards them to administrators
+- **Admin Inbox Integration**: All player feedback is automatically routed to admin users with rich metadata
+
+## Enhanced Item Usage
+- **Dual Syntax Support**: The `use` command now supports both `USE METAL HANDLE` and `USE METAL WITH HANDLE` syntaxes
+- **Item Combinations**: Automatic recipe system for combining items (e.g., plastic handle + metal = screwdriver)
+- **Flexible Commands**: Players can choose their preferred command style
+
 # User Support
 
 If you have comments, questions, suggestions:

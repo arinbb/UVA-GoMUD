@@ -1,0 +1,7 @@
+itemid: 30209
+name: plastic handle
+namesimple: handle
+description: A plastic handle given by the lifeguard; can be combined with shiny piece of metal to make screwdriver.
+type: object
+subtype: ingredient
+value: 2 

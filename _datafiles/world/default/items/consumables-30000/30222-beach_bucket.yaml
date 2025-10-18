@@ -1,0 +1,10 @@
+itemid: 30222
+name: beach bucket
+namesimple: bucket
+description: A bucket that had its best days at the beach. There is still a little grainy sand in there. Smells like dead crabs. It looks like it would be a good place to put some stuff.
+type: object
+subtype: container
+value: 5
+adjectives:
+  - "fixed"
+  - "unmovable" 

@@ -55,7 +55,7 @@ function onCommand(cmd, rest, user, room) {
         case 2:
 
             teacherMob.Command('say It\'s time to say goodbye', 1.0);
-            teacherMob.Command('say I\'ll summon a portal to send you to the heart of <ansi fg="zone">Frostfang city</ansi>, where your adventure begins.', 1.0);
+            teacherMob.Command('say I\'ll summon a portal to send you to the heart of the University, where your adventure begins.', 1.0);
 
             exits = room.GetExits();
             if ( !exits.portal ) {

@@ -43,7 +43,8 @@ func Shoot(rest string, user *users.UserRecord, room *rooms.Room, flags events.E
 	if exitName != `` {
 
 		exitInfo, _ := room.GetExitInfo(exitName)
-		if exitInfo.Lock.IsLocked() {
+		// All exits are permanently locked - they can only be accessed with proper keys/items
+		if exitInfo.HasLock() {
 			user.SendText(fmt.Sprintf("The %s exit is locked.", exitName))
 			return true, nil
 		}

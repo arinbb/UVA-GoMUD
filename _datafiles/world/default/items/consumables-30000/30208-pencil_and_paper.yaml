@@ -1,0 +1,9 @@
+itemid: 30208
+name: pencil and paper
+namesimple: pencil
+description: An old school way to record and share your thoughts. A key to unlocking, externalizing, and organizing the ingredients of your mind.
+type: key
+subtype: generic
+uses: 10
+value: 5
+keylockid: 2008-north 

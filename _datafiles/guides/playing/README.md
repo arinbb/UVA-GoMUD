@@ -66,6 +66,35 @@ inventory
 stats
 ```
 
+#### e. Item Interactions and Combinations
+
+Use items from your inventory or in the room:
+
+```
+use <item>
+```
+
+Combine two items to create new ones using either syntax:
+
+```
+use <item1> <item2>
+use <item1> with <item2>
+```
+
+Examples:
+- `use metal handle` or `use metal with handle` - combines items to create a screwdriver
+- `use coffee cup goggles` - creates a bedazzled mask
+
+#### f. Submitting Feedback
+
+Send feedback, suggestions, or bug reports to administrators:
+
+```
+submit <your message>
+```
+
+You'll need a note item (created with the `scribe` command) to submit feedback.
+
 These commands will help you fully immerse yourself in the world of GoMUD.
 
 ---

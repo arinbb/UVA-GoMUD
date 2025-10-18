@@ -1,0 +1,13 @@
+- 
+  Supported:
+    "*": ["*"]
+  Conversation:
+    - ["#1 says: Welcome to the Aquatic & Fitness Center! Always check with a lifeguard before swimming."]
+    - ["#2 says: What's at the bottom of the pool?"]
+    - ["#1 says: Oh, there are some interesting things down there! A shiny piece of metal and a rubber duck."]
+    - ["#1 says: The metal piece looks like it could be part of something useful."]
+    - ["#2 says: Do you have anything that could help me?"]
+    - ["#1 says: Well, I do have this plastic handle. It might be useful for something!"]
+    - ["#2 says: How do I use these items?"]
+    - ["#1 says: You might need to combine them! Try using the combine command with the handle and metal piece."]
+    - ["#1 says: The combine command lets you put two items together to create something new."] 

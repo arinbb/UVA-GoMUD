@@ -1,0 +1,10 @@
+itemid: 30202
+name: goggles
+namesimple: goggles
+description: Goggles so cool you have got to put them on right now. They help you see underwater and make your eyes look like shark eyes. Put them on and find some water.
+type: key
+subtype: wearable
+value: 15
+keylockid: 2001-west
+wornbuffids:
+  - 40  # underwater vision buff 

@@ -1,0 +1,8 @@
+buffid: 40
+name: underwater vision
+description: Your eyes look like shark eyes and you can see clearly underwater.
+duration: 0
+triggerrate: 1 round
+triggercount: 1
+statmods:
+  perception: 2 

@@ -41,8 +41,8 @@ colors:
   map-npc: 6 # Bright cyan
   map-here: 13 # Bright magenta
   room-description: 15
-  room-description-dark: 8
-  map-default: 8
+  room-description-dark: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
+  map-default: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
   map-room: 15 # Bright white
   map-target: 9 # Bright red
   map-city: 15 # Bright white
@@ -50,16 +50,16 @@ colors:
   map-house: 3
   map-mountains: 3
   map-wall:  cyan # Bright black
-  map-legend: 8
-  trail-dead: 8
-  trail-weak: 7
+  map-legend: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
+  trail-dead: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
+  trail-weak: 240 # Changed from 7 (bright black) to 240 (medium grey) for better readability
   trail-good: 2
   trail-warm: 1
   trail-hot: 9
   item: 2
   itemname: 2
   itemdesc: 79
-  item-stashed: 8
+  item-stashed: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
   questname: 6
   xp: 11 # Bright yellow
   experience: 11 # Bright yellow
@@ -74,17 +74,17 @@ colors:
   shop-trade: 2
   shop-pet-type: 215
   shop-enchantment: 147
-  uses-left: 8 # Bright black
+  uses-left: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
   holy: 21
   good: 27
   virtuous: 39
   lawful: 51
-  neutral: 7 # bright black
+  neutral: 240 # Changed from 7 (bright black) to 240 (medium grey) for better readability
   misguided: 226
   corrupt: 214
   evil: 202
   unholy: 196
-  item-nothing: 237 # darkish black
+  item-nothing: 240 # Changed from 237 (darkish black) to 240 (medium grey) for better readability
   item-flags: 7 # light gray
   item-enchanted: 147
   item-cursed: 54
@@ -116,12 +116,12 @@ colors:
   mana-20: 23
   mana-10: 245
   mana-0: 8
-  suggested-text: 8
+  suggested-text: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
   night: 19
   day: 228
   day-dusk: 214
-  enters-message: 8
-  leaves-message: 8
+  enters-message: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
+  leaves-message: 240 # Changed from 8 (bright black) to 240 (medium grey) for better readability
   spell-neutral: white
   spell-helpful: 2
   spell-harmful: 124

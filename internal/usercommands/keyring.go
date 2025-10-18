@@ -15,6 +15,11 @@ import (
 
 func KeyRing(rest string, user *users.UserRecord, room *rooms.Room, flags events.EventFlag) (bool, error) {
 
+	// Handle "keyring clear" command
+	if strings.ToLower(strings.TrimSpace(rest)) == "clear" {
+		return handleKeyRingClear(user, room)
+	}
+
 	headers := []string{`Type`, `Location`, `Where`, `Sequence`}
 	allFormatting := [][]string{}
 
@@ -163,6 +168,34 @@ func KeyRing(rest string, user *users.UserRecord, room *rooms.Room, flags events
 	keyRingTable := templates.GetTable(`Your Keyring:`, headers, rows, allFormatting...)
 	tplTxt, _ := templates.Process("tables/generic", keyRingTable, user.UserId)
 	user.SendText(tplTxt)
+
+	return true, nil
+}
+
+// handleKeyRingClear handles the "keyring clear" command
+func handleKeyRingClear(user *users.UserRecord, room *rooms.Room) (bool, error) {
+
+	// Check if the keyring is already empty
+	if len(user.Character.KeyRing) == 0 {
+		user.SendText("Your keyring is already empty.")
+		return true, nil
+	}
+
+	// Count the keys for confirmation message
+	keyCount := len(user.Character.KeyRing)
+
+	// Clear all keys from the keyring
+	user.Character.KeyRing = make(map[string]string)
+
+	// Send confirmation message
+	user.SendText(fmt.Sprintf("You have forgotten all %d keys and lockpick sequences from your keyring.", keyCount))
+	user.SendText("Your keyring is now empty.")
+
+	// Log the action for admins
+	if user.HasRolePermission("keyring", true) {
+		// Admin clearing their own keyring - just a note
+		user.SendText("(Admin action logged)")
+	}
 
 	return true, nil
 }

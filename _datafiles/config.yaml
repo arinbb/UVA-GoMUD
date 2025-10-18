@@ -127,13 +127,14 @@ LootGoblin:
   #   How often the Loot Goblin will spawn. It is a good idea to keep this
   #   number low to keep the game from getting bogged down with too many items
   #   on the ground. At 4 seconds per round, 900 rounds is 1 hour.
-  RoundCount: 900
+  RoundCount: 450
   # - MinimumItems -
   #   How many items there must be on the room to attract the loot goblin
   MinimumItems: 3
   # - MinimumGold -
   #   How much gold there must be on the room to attract the loot goblin
-  MinimumGold: 100
+  #   Set to 0 to disable gold-based attraction
+  MinimumGold: 0
   # - IncludeRecentRooms -
   #   If true, the loot goblin will also clean recently visited by players rooms
   #   If allowed, this could create a situation where a lot of loot drops and the
@@ -389,7 +390,7 @@ Network:
   # - HttpPort -
   #   The port the server listens on for web requests
   #   0 (zero) means none.
-  HttpPort: 80
+  HttpPort: 8080
   # - HttpsPort -
   #   The port the server listens on for web requests
   #   Note: Must have a cert/key file (See FilePaths)
@@ -450,12 +451,12 @@ SpecialRooms:
   #   This is the default starting room for the game. It only matters when there
   #   is code that explicitely tries to send the player to the "starting room"
   #   The default of 1 is Town Square
-  StartRoom: 1
+  StartRoom: 2000
   # - DeathRecoveryRoom -
   #   This is the room players are sent to when they die.
   #   This should have some way of healing them and (eventually)
   #   sending them back into the main world.
-  DeathRecoveryRoom: 75
+  DeathRecoveryRoom: 2006
   # - TutorialRooms -
   #   This should be an array of all room id's for the pre-start tutorial.
   #   The first one on the list is the room they will be placed in when beginning

@@ -1,0 +1,9 @@
+itemid: 30201
+name: coffee cup
+namesimple: cup
+description: A coffee cup lying sideways in the grass. It's empty, but it would get you a free refill at Saxby's in Shannon Library.
+type: key
+subtype: generic
+uses: 1
+value: 5
+keylockid: 2001-northwest 

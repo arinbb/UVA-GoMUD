@@ -2,6 +2,7 @@
 
 Example Script: 
 * [Item Script](/_datafiles/world/default/items/other-0/6-sleeping_bag.js)
+* [Submission Machine](/_datafiles/world/default/items/other-0/28-submission_machine.js) - Advanced example that processes player feedback
 
 ## Script paths
 

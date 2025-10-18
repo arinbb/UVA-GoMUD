@@ -254,7 +254,8 @@ func Look(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 		}
 
 		exitInfo, _ := room.GetExitInfo(exitName)
-		if exitInfo.Lock.IsLocked() {
+		// All exits are permanently locked - they can only be accessed with proper keys/items
+		if exitInfo.HasLock() {
 			user.SendText(fmt.Sprintf("The %s exit is locked.", exitName))
 			return true, nil
 		}
@@ -323,10 +324,7 @@ func Look(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 
 		if !isSneaking {
 
-			renderNouns := user.HasRolePermission(`room.nouns`)
-			if user.Character.Pet.Exists() && user.Character.HasBuffFlag(buffs.SeeNouns) {
-				renderNouns = true
-			}
+			renderNouns := true // All users can see highlighted nouns
 
 			if renderNouns && len(room.Nouns) > 0 {
 				for noun, _ := range room.Nouns {
@@ -342,6 +340,30 @@ func Look(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 
 		user.SendText(foundDesc)
 
+		user.SendText(``)
+
+		return true, nil
+	}
+
+	//
+	// Look for any items on the ground
+	//
+	groundItem, foundGroundItem := room.FindOnFloor(lookAt, false)
+	if foundGroundItem {
+		user.SendText(``)
+		user.SendText(
+			fmt.Sprintf(`You look at the <ansi fg="item">%s</ansi> on the ground:`, groundItem.DisplayName()),
+		)
+		user.SendText(``)
+
+		if !isSneaking {
+			room.SendText(
+				fmt.Sprintf(`<ansi fg="username">%s</ansi> is examining the <ansi fg="item">%s</ansi> on the ground.`, user.Character.Name, groundItem.DisplayName()),
+				user.UserId,
+			)
+		}
+
+		user.SendText(groundItem.GetLongDescription())
 		user.SendText(``)
 
 		return true, nil
@@ -542,11 +564,6 @@ func lookRoom(user *users.UserRecord, roomId int, secretLook bool) {
 		user.SendText("")
 	}
 
-	textOut, _ = templates.Process("descriptions/who", details, user.UserId)
-	if len(textOut) > 0 {
-		user.SendText(textOut)
-	}
-
 	groundStuff := []string{}
 	for containerName, container := range room.Containers {
 
@@ -596,6 +613,11 @@ func lookRoom(user *users.UserRecord, roomId int, secretLook bool) {
 		`IsNight`:     gametime.IsNight(),
 	}
 	textOut, _ = templates.Process("descriptions/ontheground", groundDetails, user.UserId)
+	if len(textOut) > 0 {
+		user.SendText(textOut)
+	}
+
+	textOut, _ = templates.Process("descriptions/who", details, user.UserId)
 	if len(textOut) > 0 {
 		user.SendText(textOut)
 	}

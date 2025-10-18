@@ -1,0 +1,7 @@
+- 
+  Supported:
+    "weeping thespian": ["weeping thespian", "propmaster"]
+  Conversation:
+    - ["#1 sayto #2 Woe is me! My mask has lost its rhinestones!"]
+    - ["#2 sayto #1 I could help you make a new one with my magic pocket!"]
+    - ["#1 sayto #2 Oh, would you? That would be wonderful!"] 

@@ -51,15 +51,16 @@ const (
 	Drunk  Flag = `drunk`
 
 	// Useful flags
-	Hidden       Flag = `hidden`
-	Accuracy     Flag = `accuracy`
-	Blink        Flag = `blink`
-	EmitsLight   Flag = `lightsource`
-	SuperHearing Flag = `superhearing`
-	NightVision  Flag = `nightvision`
-	Warmed       Flag = `warmed`
-	Hydrated     Flag = `hydrated`
-	Thirsty      Flag = `thirsty`
+	Hidden        Flag = `hidden`
+	Accuracy      Flag = `accuracy`
+	Blink         Flag = `blink`
+	EmitsLight    Flag = `lightsource`
+	SuperHearing  Flag = `superhearing`
+	NightVision   Flag = `nightvision`
+	Warmed        Flag = `warmed`
+	Hydrated      Flag = `hydrated`
+	Thirsty       Flag = `thirsty`
+	RainbowVision Flag = `rainbow-vision`
 
 	// Flags that reveal things
 	SeeHidden Flag = `see-hidden`

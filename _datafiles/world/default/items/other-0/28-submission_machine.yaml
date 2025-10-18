@@ -1,0 +1,7 @@
+itemid: 28
+name: submission machine
+namesimple: machine
+description: A sleek, metallic machine with a slot for accepting notes. It hums quietly with a soft blue glow, ready to process submissions.
+type: container
+subtype: generic
+uses: -1

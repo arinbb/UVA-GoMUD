@@ -79,10 +79,16 @@ function onCommand(cmd, rest, user, room) {
             teacherMob.Command('say Some special conditions might last indefinitely, such as natural abilities like night vision. Others may expire after enough time passes.', 1.0);
             teacherMob.Command('say head <ansi fg="command">south</ansi> for the next lesson.', 1.0);
             canGoSouth = true;
-            room.SetLocked("south", false);
+            // Grant this player access to the south exit
+            console.log("DEBUG: Granting door access to user " + user.UserId() + " for south exit");
+            room.GrantDoorAccess("south", user.UserId());
+            console.log("DEBUG: Door access granted");
             break;
         default:
-            room.SetLocked("south", false);
+            // Grant this player access to the south exit
+            console.log("DEBUG: Granting door access to user " + user.UserId() + " for south exit (default case)");
+            room.GrantDoorAccess("south", user.UserId());
+            console.log("DEBUG: Door access granted (default case)");
             break;
     }
     

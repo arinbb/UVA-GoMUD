@@ -1,3 +1,24 @@
+# Recently Implemented Features
+
+## Admin Feedback System (Completed)
+- ✅ **Submit Command**: New `/submit <message>` command for player feedback
+- ✅ **Admin Inbox Integration**: Automatic routing to admin inboxes with rich metadata
+- ✅ **Submission Machine**: Enhanced in-game item for processing player notes
+- ✅ **Rich Metadata**: Includes player info, location, timestamp, and physical note items
+
+## Enhanced Use Command (Completed)
+- ✅ **Dual Syntax Support**: Both `USE METAL HANDLE` and `USE METAL WITH HANDLE` work
+- ✅ **Item Combinations**: Automatic recipe system for combining items
+- ✅ **AFC Workshop**: Plastic handle + metal = screwdriver combination working
+- ✅ **Help Documentation**: Comprehensive help template explaining both syntaxes
+
+## Bug Fixes (Completed)
+- ✅ **Panic Prevention**: Fixed index out of range panic in Use command
+- ✅ **Safety Checks**: Added proper bounds checking for empty command strings
+- ✅ **Error Handling**: Improved user feedback for invalid combinations
+
+---
+
 # TODO
 
 * Create a skill for using magical objects

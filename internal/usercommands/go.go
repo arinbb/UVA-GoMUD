@@ -67,88 +67,109 @@ func Go(rest string, user *users.UserRecord, room *rooms.Room, flags events.Even
 
 		exitInfo, _ := room.GetExitInfo(exitName)
 
-		if exitInfo.Lock.IsLocked() {
+		// Check if this exit was unlocked with a key and should auto-lock
+		shouldAutoLock := false
+		if autoLockUserId := room.GetLongTermData(fmt.Sprintf("auto_lock_%s", exitName)); autoLockUserId != nil {
+			if autoLockUserId == user.UserId {
+				shouldAutoLock = true
+			}
+		}
 
-			lockId := fmt.Sprintf(`%d-%s`, room.RoomId, exitName)
+		// SECURITY FIX: Check per-player door access first, then global lock state
+		// First check if player already has access to this door
+		if !rooms.DoorAccess.HasDoorAccess(room, exitName, user.UserId) {
+			// Player doesn't have access, check if door is locked and if they have a key
+			// All exits are permanently locked - they can only be accessed with proper keys/items
+			if exitInfo.HasLock() {
+				lockId := fmt.Sprintf(`%d-%s`, room.RoomId, exitName)
 
-			hasKey, hasSequence := user.Character.HasKey(lockId, int(room.Exits[exitName].Lock.Difficulty))
+				hasKey, hasSequence := user.Character.HasKey(lockId, int(room.Exits[exitName].Lock.Difficulty))
 
-			lockpickItm := items.Item{}
-			// Only look for a lockpick kit if they know the sequence
-			if hasSequence {
-				for _, itm := range user.Character.GetAllBackpackItems() {
-					if itm.GetSpec().Type == items.Lockpicks {
-						lockpickItm = itm
-						break
+				lockpickItm := items.Item{}
+				// Only look for a lockpick kit if they know the sequence
+				if hasSequence {
+					for _, itm := range user.Character.GetAllBackpackItems() {
+						if itm.GetSpec().Type == items.Lockpicks {
+							lockpickItm = itm
+							break
+						}
 					}
 				}
-			}
 
-			if lockpickItm.ItemId > 0 && hasSequence {
+				if lockpickItm.ItemId > 0 && hasSequence {
+					// Player has lockpicks and knows the sequence, grant them access
+					rooms.DoorAccess.GrantDoorAccess(room, exitName, user.UserId)
 
-				user.SendText(`You know this lock well, you quickly pick it.`)
-				room.SendText(
-					fmt.Sprintf(`<ansi fg="username">%s</ansi> quickly picks the lock on the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
-					user.UserId)
-
-				room.PlaySound(`change`, `other`)
-
-				exitInfo.Lock.SetUnlocked()
-				room.SetExitLock(exitName, false)
-
-			} else if hasKey {
-				user.SendText(fmt.Sprintf(`You use the key on your key ring to unlock the <ansi fg="exit">%s</ansi> exit.`, exitName))
-				room.SendText(
-					fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to unlock the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
-					user.UserId)
-
-				room.PlaySound(`change`, `other`)
-
-				exitInfo.Lock.SetUnlocked()
-				room.SetExitLock(exitName, false)
-
-			} else {
-
-				// check for a key item on their person
-				if backpackKeyItm, hasBackpackKey := user.Character.FindKeyInBackpack(lockId); hasBackpackKey {
-
-					itmSpec := backpackKeyItm.GetSpec()
+					user.SendText(`You know this lock well, you quickly pick it.`)
+					room.SendText(
+						fmt.Sprintf(`<ansi fg="username">%s</ansi> quickly picks the lock on the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
+						user.UserId)
 
 					room.PlaySound(`change`, `other`)
 
-					user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to unlock the <ansi fg="exit">%s</ansi> exit, and add it to your key ring for the future.`, itmSpec.Name, exitName))
+					// Mark this exit for auto-locking when the player moves through it
+					room.SetLongTermData(fmt.Sprintf("auto_lock_%s", exitName), user.UserId)
+
+				} else if hasKey {
+					// Player has a key, grant them access
+					rooms.DoorAccess.GrantDoorAccess(room, exitName, user.UserId)
+
+					user.SendText(`You use your special item to continue.`)
 					room.SendText(
 						fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to unlock the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
 						user.UserId)
 
-					// Key entries look like:
-					// "key-<roomid>-<exitname>": "<itemid>"
-					user.Character.SetKey(`key-`+lockId, fmt.Sprintf(`%d`, backpackKeyItm.ItemId))
-					user.Character.RemoveItem(backpackKeyItm)
+					room.PlaySound(`change`, `other`)
 
-					events.AddToQueue(events.ItemOwnership{
-						UserId: user.UserId,
-						Item:   backpackKeyItm,
-						Gained: false,
-					})
+					// Mark this exit for auto-locking when the player moves through it
+					room.SetLongTermData(fmt.Sprintf("auto_lock_%s", exitName), user.UserId)
 
-					exitInfo.Lock.SetUnlocked()
-					room.SetExitLock(exitName, false)
-				}
+				} else {
+					// check for a key item on their person
+					if backpackKeyItm, hasBackpackKey := user.Character.FindKeyInBackpack(lockId); hasBackpackKey {
+						// Player has a backpack key, grant them access
+						rooms.DoorAccess.GrantDoorAccess(room, exitName, user.UserId)
 
-				if exitInfo.Lock.IsLocked() {
-					user.SendText(`There's a lock preventing you from going that way. You'll need a <ansi fg="item">Key</ansi> or to <ansi fg="command">pick</ansi> the lock with <ansi fg="item">lockpicks</ansi>.`)
-					// Send GMCP message
-					if f, ok := GetExportedFunction(`SendGMCPEvent`); ok {
-						if gmcpSendFunc, ok := f.(func(int, string, any)); ok { // make sure the func definition is `func(int, string, any)`
-							gmcpSendFunc(user.UserId, `Room.WrongDir`, fmt.Sprintf(`"%s"`, exitName))
+						itmSpec := backpackKeyItm.GetSpec()
+
+						room.PlaySound(`change`, `other`)
+
+						user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to unlock the <ansi fg="exit">%s</ansi> exit, and make a mental note of its use.`, itmSpec.Name, exitName))
+						room.SendText(
+							fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to unlock the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
+							user.UserId)
+
+						// Key entries look like:
+						// "key-<roomid>-<exitname>": "<itemid>"
+						user.Character.SetKey(`key-`+lockId, fmt.Sprintf(`%d`, backpackKeyItm.ItemId))
+						user.Character.RemoveItem(backpackKeyItm)
+
+						events.AddToQueue(events.ItemOwnership{
+							UserId: user.UserId,
+							Item:   backpackKeyItm,
+							Gained: false,
+						})
+
+						// Mark this exit for auto-locking when the player moves through it
+						room.SetTempData(fmt.Sprintf("auto_lock_%s", exitName), user.UserId)
+					} else {
+						// Player doesn't have a key, block access
+						user.SendText(`The exit that way seems to be blocked. You'll need some sort of item to get past.`)
+						// Send GMCP message
+						if f, ok := GetExportedFunction(`SendGMCPEvent`); ok {
+							if gmcpSendFunc, ok := f.(func(int, string, any)); ok { // make sure the func definition is `func(int, string, any)`
+								gmcpSendFunc(user.UserId, `Room.WrongDir`, fmt.Sprintf(`"%s"`, exitName))
+							}
 						}
+
+						return true, nil
 					}
-
-					return true, nil
 				}
+			} else {
+				// Door is not locked, but player doesn't have access - this shouldn't happen
+				// Grant them access since the door is unlocked
+				rooms.DoorAccess.GrantDoorAccess(room, exitName, user.UserId)
 			}
-
 		}
 
 		if exitInfo.ExitMessage != `` && !flags.Has(events.CmdIsRequeue) {
@@ -170,11 +191,54 @@ func Go(rest string, user *users.UserRecord, room *rooms.Room, flags events.Even
 			enterFromExit = "somewhere"
 		} else {
 
-			// Entering through the other side unlocks this side
+			// SECURITY FIX: Check if player has access to the door before unlocking it
 			exitInfo := destRoom.Exits[enterFromExit]
-			if exitInfo.Lock.IsLocked() {
-				exitInfo.Lock.SetUnlocked()
-				destRoom.SetExitLock(enterFromExit, false)
+			fmt.Printf("DEBUG: Checking destination room exit - destRoomId=%d, enterFromExit=%s, hasLock=%t\n", destRoom.RoomId, enterFromExit, exitInfo.HasLock())
+			// All exits are permanently locked - they can only be accessed with proper keys/items
+			if exitInfo.HasLock() {
+				// Check if player has a key for this door
+				lockId := fmt.Sprintf(`%d-%s`, destRoom.RoomId, enterFromExit)
+				hasKey, _ := user.Character.HasKey(lockId, int(exitInfo.Lock.Difficulty))
+
+				var backpackKeyItm items.Item = items.Item{}
+				var hasBackpackKey bool = false
+				if !hasKey {
+					backpackKeyItm, hasBackpackKey = user.Character.FindKeyInBackpack(lockId)
+				}
+
+				if hasKey || hasBackpackKey {
+					// Player has a key, grant them access (but keep the door locked)
+					// Grant this player access to the door
+					rooms.DoorAccess.GrantDoorAccess(destRoom, enterFromExit, user.UserId)
+
+					// Mark this exit for auto-locking when the player moves through it
+					destRoom.SetTempData(fmt.Sprintf("auto_lock_%s", enterFromExit), user.UserId)
+
+					// Send unlock message
+					if hasBackpackKey {
+						itmSpec := backpackKeyItm.GetSpec()
+						user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to unlock the <ansi fg="exit">%s</ansi> exit from the other side.`, itmSpec.Name, enterFromExit))
+						destRoom.SendText(fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to unlock the <ansi fg="exit">%s</ansi> lock from the other side.`, user.Character.Name, enterFromExit), user.UserId)
+					} else {
+						user.SendText(fmt.Sprintf(`You use your key to unlock the <ansi fg="exit">%s</ansi> exit from the other side.`, enterFromExit))
+						destRoom.SendText(fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to unlock the <ansi fg="exit">%s</ansi> lock from the other side.`, user.Character.Name, enterFromExit), user.UserId)
+					}
+
+					destRoom.PlaySound(`change`, `other`)
+				} else {
+					// Player doesn't have a key, but if they're coming from a locked exit they used a key for,
+					// grant them access to the return path automatically
+					if rooms.DoorAccess.HasDoorAccess(room, exitName, user.UserId) {
+						// Player successfully used a key to get here, grant them access to the return path
+						rooms.DoorAccess.GrantDoorAccess(destRoom, enterFromExit, user.UserId)
+						fmt.Printf("DEBUG: Auto-granted access to return path - destRoomId=%d, enterFromExit=%s\n", destRoom.RoomId, enterFromExit)
+					} else {
+						// Player doesn't have a key, block access
+						fmt.Printf("DEBUG: Player blocked - destRoomId=%d, enterFromExit=%s, hasKey=%t, hasBackpackKey=%t\n", destRoom.RoomId, enterFromExit, hasKey, hasBackpackKey)
+						user.SendText(`The exit that way seems to be blocked. You'll need some sort of item to get past.`)
+						return true, nil
+					}
+				}
 			}
 
 			enterFromExit = fmt.Sprintf(`the <ansi fg="exit">%s</ansi>`, enterFromExit)
@@ -346,6 +410,25 @@ func Go(rest string, user *users.UserRecord, room *rooms.Room, flags events.Even
 			}
 
 			handled = true
+
+			// Auto-lock the door behind the player if it was unlocked with a key
+			if shouldAutoLock {
+				// Lock the exit in the origin room
+				exitInfo.Lock.SetLocked()
+				room.SetExitLock(exitName, true)
+
+				// SECURITY FIX: Revoke door access for all players when door auto-locks
+				rooms.DoorAccess.ClearAllDoorAccess(room)
+
+				// Clear the auto-lock flag
+				room.SetLongTermData(fmt.Sprintf("auto_lock_%s", exitName), nil)
+
+				// Send message to the room
+				room.SendText(fmt.Sprintf(`<ansi fg="username">%s</ansi> passes through, and the <ansi fg="exit">%s</ansi> exit locks behind them.`, user.Character.Name, exitName), user.UserId)
+
+				// Play sound effect
+				room.PlaySound("change", "other")
+			}
 
 			if doLook, err := scripting.TryRoomScriptEvent(`onEnter`, user.UserId, destRoom.RoomId); err != nil || doLook {
 				Look(``, user, destRoom, events.CmdSecretly)

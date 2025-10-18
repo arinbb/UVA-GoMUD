@@ -1,0 +1,24 @@
+mobid: 1007
+zone: University
+itemdropchance: 100
+hostile: true
+groups: 
+  - elderly-wizard
+combatcommands:
+  - 'say Come forth if you dare!'
+  - 'cast magic_missile'
+  - 'emote moves in disjointed, startling patterns'
+idlecommands:
+  - say Come forth if you dare
+  - emote moves in disjointed, startling patterns
+  - emote whispers raspily
+activitylevel: 15
+character:
+  name: elderly wizard
+  description: An elderly wizard in a robe. He moves like a snake, but in the light it looks like he's dancing the robot at an underground rave. It's all very weird and unwholesome.
+  raceid: 1
+  level: 8
+  alignment: -30
+  gold: 15
+  items:
+    - itemid: 30207  # suction cup gloves 

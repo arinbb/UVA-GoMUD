@@ -1,0 +1,9 @@
+itemid: 30200
+name: wheelie chair
+namesimple: chair
+description: Ergonomic and efficient. A plastic-backed chair with four wheels and a swivel desk. The key to sitting still and other things. Nightmare to water bottles when in motion.
+type: key
+subtype: generic
+uses: 1
+value: 10
+keylockid: 2000-north 

@@ -1,0 +1,44 @@
+roomid: 2002
+zone: University
+title: Shannon Library
+description: |-
+  You are on the fourth floor of Shannon Library. You walk through the field of electromagnetic book detectors and see a bookshelf. There is a book of game commands, a book of the game map, and a book of secret passwords.
+
+  On the desk there is a water bottle dripping condensation onto the desk near a computer with a blinking screen. There is a chalkboard with a message written on it.
+mapsymbol: B
+maplegend: Library
+biome: city
+exits:
+  north:
+    roomid: 2008
+    lock:
+      difficulty: 10
+      relockinterval: "1"
+  south:
+    roomid: 2004
+  southeast:
+    roomid: 2001
+nouns:
+  bookshelf: It's got lots of books on it, but three are for you!
+  chalkboard: A chalkboard that says "There is no friend as loyal as a book."
+  computer: A running computer that you are free to USE, logged on and open to the page you need.
+  electromagnetic book detectors: These bouncers make sure no books walk out unattended.
+    Nothing to see here. Just invisible radio waves or whatever.
+  water bottle: Somebody forgot their water bottle again.
+spawninfo:
+- itemid: 30219
+  respawnrate: 4 rounds
+- itemid: 30220
+  respawnrate: 4 rounds
+- itemid: 30221
+  respawnrate: 4 rounds
+- itemid: 30218
+  respawnrate: 4 rounds
+- mobid: 1003
+  message: A work study student studying who can study for a physics exam and tell
+    you where the elevators are at the same time appears.
+  idlecommands:
+  - say Make sure to check out our movable bookshelves!
+  - say The elevators are on the other side of the building.
+  - emote adjusts glasses while reading
+  respawnrate: 15 real minutes

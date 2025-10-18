@@ -1,0 +1,43 @@
+roomid: 2007
+zone: University
+title: Dark Alley II
+mapsymbol: X
+maplegend: Battle
+description: 'You are in a dimly lit alley. There is evidence of a battle: shattered
+  bricks, scorched dumpsters, a magic eight ball oozing its magic goo. An injured
+  wizard lies on the ground groggling around very groggy.
+
+
+  There is a streetlight that looks like it used to flicker, but you can just tell
+  that someone has recently replaced the lightbulb. Still pretty dim. Injured Wizard
+  says: "Uggh Uggh Uggh. I''m so groggy and injured.
+
+
+  If you try to help me I will turn you into a toad." You might want to get out of
+  here.'
+biome: city
+exits:
+  northeast:
+    roomid: 2008
+  south:
+    roomid: 2003
+nouns:
+  injured wizard: looks like whatever happened here, he lost. Doesn't seem like he's
+    in a great mood. Magic help is on its way.
+  lightbulb: Fresh fingerprints all over this thing. Recently spun into place. Who
+    fixed this? Was it you?
+  magic goo: I wouldn't touch that if I were you. Who knows what kind of chemicals
+    are in there.
+  scorched dumpsters: The aftermath of magical combat.
+  shattered bricks: Evidence of a fierce magical battle.
+spawninfo:
+- mobid: 1008
+  message: a berobed elderly wizard recently defeated in battle appears.
+  initialhealth: 25
+  idlecommands:
+  - say Oh woe is me, a fallen old wizard!
+  - say This ground is so much colder than it looks!
+  - say Uggh Uggh Uggh. I'm so groggy and injured. If you try to help me I will turn
+    you into a toad.
+  - emote groggles around very groggy
+  respawnrate: 15 real minutes

@@ -657,6 +657,12 @@ func (r *Room) Prepare(checkAdjacentRooms bool) {
 					mob.MaxWander = spawnInfo.MaxWander
 				}
 
+				// Set initial health if specified
+				if spawnInfo.InitialHealth > 0 && spawnInfo.InitialHealth <= 100 {
+					healthPercent := float64(spawnInfo.InitialHealth) / 100.0
+					mob.Character.Health = int(float64(mob.Character.HealthMax.Value) * healthPercent)
+				}
+
 				mob.Character.Zone = r.Zone
 				mob.Validate()
 
@@ -1344,8 +1350,21 @@ func (r *Room) GetDescription() string {
 }
 
 func (r *Room) HasRecentVisitors() bool {
+	if len(r.visitors) == 0 {
+		return false
+	}
 
-	return r.visitors != nil && len(r.visitors) > 0
+	currentTurn := util.GetTurnCount()
+
+	for _, visitorMap := range r.visitors {
+		for _, expires := range visitorMap {
+			if expires > currentTurn {
+				return true // Found a recent visitor
+			}
+		}
+	}
+
+	return false
 }
 
 func (r *Room) GetPublicSigns() []Sign {
@@ -2198,7 +2217,6 @@ func (r *Room) Validate() error {
 		}
 	}
 
-
 	// Make sure all items are validated (and have uids)
 	for i := range r.Items {
 		r.Items[i].Validate()
@@ -2309,3 +2327,125 @@ func (r *Room) CanPvp(attUser *users.UserRecord, defUser *users.UserRecord) erro
 
 	return nil
 }
+
+// DoorAccessManager handles per-player door access tracking
+type DoorAccessManager struct{}
+
+// GetDoorAccessKey returns the key for storing door access data
+func (dam *DoorAccessManager) GetDoorAccessKey(exitName string) string {
+	return fmt.Sprintf("door_access_%s", exitName)
+}
+
+// GrantDoorAccess grants a player access to a specific door
+func (dam *DoorAccessManager) GrantDoorAccess(room *Room, exitName string, userId int) {
+	fmt.Printf("DEBUG: DoorAccess.GrantDoorAccess called - roomId=%d, exitName=%s, userId=%d\n", room.RoomId, exitName, userId)
+	accessKey := dam.GetDoorAccessKey(exitName)
+	accessData := room.GetLongTermData(accessKey)
+
+	// Handle both map[int]bool and map[interface{}]interface{} types
+	var accessMap map[int]bool
+	if accessData == nil {
+		accessMap = make(map[int]bool)
+	} else {
+		switch v := accessData.(type) {
+		case map[int]bool:
+			accessMap = v
+		case map[interface{}]interface{}:
+			accessMap = make(map[int]bool)
+			for k, val := range v {
+				if key, ok := k.(int); ok {
+					if value, ok := val.(bool); ok {
+						accessMap[key] = value
+					}
+				}
+			}
+		default:
+			fmt.Printf("DEBUG: Unexpected access data type in GrantDoorAccess: %T\n", accessData)
+			accessMap = make(map[int]bool)
+		}
+	}
+
+	accessMap[userId] = true
+	room.SetLongTermData(accessKey, accessMap)
+}
+
+// RevokeDoorAccess revokes a player's access to a specific door
+func (dam *DoorAccessManager) RevokeDoorAccess(room *Room, exitName string, userId int) {
+	accessKey := dam.GetDoorAccessKey(exitName)
+	accessData := room.GetLongTermData(accessKey)
+
+	if accessData == nil {
+		return
+	}
+
+	// Handle both map[int]bool and map[interface{}]interface{} types
+	var accessMap map[int]bool
+	switch v := accessData.(type) {
+	case map[int]bool:
+		accessMap = v
+	case map[interface{}]interface{}:
+		accessMap = make(map[int]bool)
+		for k, val := range v {
+			if key, ok := k.(int); ok {
+				if value, ok := val.(bool); ok {
+					accessMap[key] = value
+				}
+			}
+		}
+	default:
+		return
+	}
+
+	delete(accessMap, userId)
+
+	if len(accessMap) == 0 {
+		room.SetLongTermData(accessKey, nil)
+	} else {
+		room.SetLongTermData(accessKey, accessMap)
+	}
+}
+
+// HasDoorAccess checks if a player has access to a specific door
+func (dam *DoorAccessManager) HasDoorAccess(room *Room, exitName string, userId int) bool {
+	fmt.Printf("DEBUG: DoorAccess.HasDoorAccess called - roomId=%d, exitName=%s, userId=%d\n", room.RoomId, exitName, userId)
+	accessKey := dam.GetDoorAccessKey(exitName)
+	accessData := room.GetLongTermData(accessKey)
+
+	if accessData == nil {
+		return false
+	}
+
+	// Handle both map[int]bool and map[interface{}]interface{} types
+	var accessMap map[int]bool
+	switch v := accessData.(type) {
+	case map[int]bool:
+		accessMap = v
+	case map[interface{}]interface{}:
+		accessMap = make(map[int]bool)
+		for k, val := range v {
+			if key, ok := k.(int); ok {
+				if value, ok := val.(bool); ok {
+					accessMap[key] = value
+				}
+			}
+		}
+	default:
+		fmt.Printf("DEBUG: Unexpected access data type: %T\n", accessData)
+		return false
+	}
+
+	result := accessMap[userId]
+	fmt.Printf("DEBUG: DoorAccess.HasDoorAccess result - roomId=%d, exitName=%s, userId=%d, hasAccess=%t\n", room.RoomId, exitName, userId, result)
+	return result
+}
+
+// ClearAllDoorAccess clears all door access for a room (useful for cleanup)
+func (dam *DoorAccessManager) ClearAllDoorAccess(room *Room) {
+	for exitName := range room.Exits {
+		accessKey := dam.GetDoorAccessKey(exitName)
+		room.SetLongTermData(accessKey, nil)
+	}
+}
+
+// Global instance for easy access
+var DoorAccess = &DoorAccessManager{}

@@ -1,0 +1,7 @@
+itemid: 30210
+name: shiny piece of metal
+namesimple: metal
+description: Hmmm. Almost looks like a screwdriver without a handle. I wonder if anyone's got a handle...
+type: object
+subtype: ingredient
+value: 3 

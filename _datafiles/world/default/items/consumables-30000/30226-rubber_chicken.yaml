@@ -1,0 +1,7 @@
+itemid: 30226
+name: rubber chicken
+namesimple: chicken
+description: classic comedy prop. "Nothing is funnier than a rubber chicken," some people thought at some time.
+type: object
+subtype: ingredient
+value: 5 

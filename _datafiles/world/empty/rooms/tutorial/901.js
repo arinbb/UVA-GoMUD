@@ -79,10 +79,12 @@ function onCommand(cmd, rest, user, room) {
             teacherMob.Command('say Some special conditions might last indefinitely, such as natural abilities like night vision. Others may expire after enough time passes.', 1.0);
             teacherMob.Command('say head <ansi fg="command">south</ansi> for the next lesson.', 1.0);
             canGoSouth = true;
-            room.SetLocked("south", false);
+            // Grant this player access to the south exit
+            room.GrantDoorAccess("south", user.UserId());
             break;
         default:
-            room.SetLocked("south", false);
+            // Grant this player access to the south exit
+            room.GrantDoorAccess("south", user.UserId());
             break;
     }
     
@@ -94,7 +96,8 @@ function onCommand(cmd, rest, user, room) {
 
 // If there is no book here, add the book item
 function onEnter(user, room) {
-    room.SetLocked("west", true);
+    // Grant this player access to the west exit (coming from room 900)
+    room.GrantDoorAccess("west", user.UserId);
     
 
     if ( !user.HasItemId(firstItemId) ) {

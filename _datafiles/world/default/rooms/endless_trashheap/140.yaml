@@ -1,16 +1,19 @@
 roomid: 140
 zone: Endless Trashheap
 title: The wasteland
-description: The Endless Trashheap stretches to the horizon, a bizarre landscape of
-  discarded wealth where mountains of forgotten relics rise like the ruins of a once-glorious
-  civilization. Beneath a canopy of rust and jewel-toned refuse, the ground crunches
-  with the detritus of countless treasures, creating dunes that shift with the Loot
-  Goblin's ceaseless scavenging. A miasma of metal and decay fills the air, and hidden
-  paths weave through valleys strewn with the spoils of a thousand conquests, lying
-  in wait for those brave or foolhardy enough to seek the Goblin's hoarded riches.
+description: 'The Endless Trashheap stretches to the horizon, a bizarre landscape
+  of discarded wealth where mountains of forgotten relics rise like the ruins of a
+  once-glorious civilization. Beneath a canopy of rust and jewel-toned refuse, the
+  ground crunches with the detritus of countless treasures, creating dunes that shift
+  with the Loot Goblin''s ceaseless scavenging. A miasma of metal and decay fills
+  the air, and hidden paths weave through valleys strewn with the spoils of a thousand
+  conquests, lying in wait for those brave or foolhardy enough to seek the Goblin''s
+  hoarded riches.
+
+
   Here, in this paradoxical realm, the line between the precious and the worthless
   blurs, and treasure-seekers must tread lightly, lest they become yet another forgotten
-  piece of the Goblin's endless collection.
+  piece of the Goblin''s endless collection.'
 exits:
   east:
     roomid: 141

@@ -5,6 +5,7 @@ import (
 
 	"github.com/GoMudEngine/GoMud/internal/configs"
 	"github.com/GoMudEngine/GoMud/internal/events"
+	"github.com/GoMudEngine/GoMud/internal/items"
 	"github.com/GoMudEngine/GoMud/internal/rooms"
 	"github.com/GoMudEngine/GoMud/internal/users"
 )
@@ -42,7 +43,7 @@ func AutoHeal(e events.Event) events.ListenerReturn {
 
 		if user.Character.Health < 1 {
 
-			if user.Character.Health <= -10 {
+			if user.Character.Health <= -1 {
 
 				user.Command(`suicide`) // suicide drops all money/items and transports to land of the dead.
 
@@ -74,6 +75,30 @@ func AutoHeal(e events.Event) events.ListenerReturn {
 
 		}
 
+	}
+
+	// Every 75 rounds, empty the magic pocket and beach bucket
+	if evt.RoundNumber%75 == 0 {
+		// Empty magic pocket (room 2004 - Amphitheatre)
+		if magicPocketRoom := rooms.LoadRoom(2004); magicPocketRoom != nil {
+			if container, exists := magicPocketRoom.Containers["magic pocket"]; exists {
+				// Clear all items and gold from the magic pocket
+				container.Items = []items.Item{}
+				container.Gold = 0
+				magicPocketRoom.Containers["magic pocket"] = container
+				magicPocketRoom.SendText("The magic pocket glows briefly and empties itself, its magic spent.")
+			}
+		}
+
+		// Empty beach bucket (room 2008 - Steam tunnels)
+		if steamTunnelRoom := rooms.LoadRoom(2008); steamTunnelRoom != nil {
+			if container, exists := steamTunnelRoom.Containers["beach bucket"]; exists {
+				container.Items = []items.Item{}
+				container.Gold = 0
+				steamTunnelRoom.Containers["beach bucket"] = container
+				steamTunnelRoom.SendText("The beach bucket glows briefly and empties itself, its magic spent.")
+			}
+		}
 	}
 
 	return events.Continue

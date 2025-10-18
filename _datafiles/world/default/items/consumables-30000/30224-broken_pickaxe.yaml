@@ -1,0 +1,7 @@
+itemid: 30224
+name: broken pickaxe
+namesimple: pickaxe
+description: Wood handle. Metal pick. Separate. Used to be used for digging. It can probably still smash things, though.
+type: object
+subtype: ingredient
+value: 12 

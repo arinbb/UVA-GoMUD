@@ -1,0 +1,8 @@
+itemid: 30203
+name: flyer
+namesimple: flyer
+description: A flyer advertising a student production of As You Like It in the Amphitheatre. Your ticket to a raucous rendition of a classic. Entertainment that's 400 years old and still crushing it.
+type: key
+subtype: generic
+value: 5
+keylockid: 2001-southwest

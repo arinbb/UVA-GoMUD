@@ -1,0 +1,7 @@
+itemid: 30214
+name: waxy candle
+namesimple: candle
+description: A candle made of wax begging to be melted and repurposed.
+type: object
+subtype: ingredient
+value: 3 

@@ -1,0 +1,39 @@
+itemid: 30220
+name: book of game verbs
+namesimple: book
+description: |-
+  A comprehensive guide to the essential verbs you'll need to navigate the university adventure!
+
+  <ansi fg="yellow">Core Movement & Exploration:</ansi>
+  • <ansi fg="command">look</ansi> (l) - Examine rooms, items, and people
+  • <ansi fg="command">go</ansi> - Move between rooms using exits
+  • <ansi fg="command">get</ansi> (g) - Pick up items from the ground
+  • <ansi fg="command">drop</ansi> - Leave items behind
+
+  <ansi fg="yellow">Item Management:</ansi>
+  • <ansi fg="command">combine</ansi> - Merge two items to create something new
+  • <ansi fg="command">put</ansi> - Place items into containers
+  • <ansi fg="command">use</ansi> - Activate special items and interact with objects
+  • <ansi fg="command">equip</ansi> - Wear or wield items (some are keys!)
+  • <ansi fg="command">unequip</ansi> - Take off equipped items (alternative to remove)
+  • <ansi fg="command">remove</ansi> - Take off equipped items
+  • <ansi fg="command">show</ansi> - Display item details
+
+  <ansi fg="yellow">Communication & Interaction:</ansi>
+  • <ansi fg="command">ask</ansi> - Talk to NPCs and get help
+  • <ansi fg="command">say</ansi> - Speak to everyone in the room
+  • <ansi fg="command">emote</ansi> - Express actions and emotions
+
+  <ansi fg="yellow">Combat & Skills:</ansi>
+  • <ansi fg="command">attack</ansi> (a) - Fight hostile creatures
+  • <ansi fg="command">flee</ansi> - Escape from dangerous situations
+
+  <ansi fg="yellow">Information & Help:</ansi>
+  • <ansi fg="command">help</ansi> - Get detailed information about commands
+  • <ansi fg="command">inventory</ansi> (i) - Check what you're carrying
+  • <ansi fg="command">status</ansi> (sta) - View your character stats
+
+  Remember your verbs - they're the key to unlocking every puzzle!
+type: object
+subtype: inventory
+value: 10 

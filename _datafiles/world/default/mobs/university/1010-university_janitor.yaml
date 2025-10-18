@@ -1,0 +1,26 @@
+mobid: 1010
+zone: University
+itemdropchance: 0
+hostile: false
+maxwander: -1
+idlecommands:
+  - 'portal university;go portal;relock all exits;say *jingles keys* Time to secure the area!'
+  - 'portal university;go portal;relock all exits;say Security check complete.'
+  - 'portal university;go portal;relock all exits;emote dusts off his hands and adjusts his key ring.'
+  - 'portal university;go portal;relock all exits;say All exits properly secured!'
+  - 'portal university;go portal;relock all exits;say *whistles while working*'
+  - 'portal university;go portal;relock all exits;say The University must remain secure.'
+  - 'portal university;go portal;relock all exits'
+  - 'portal university;go portal;relock all exits'
+  - 'portal university;go portal;relock all exits'
+  - 'portal university;go portal;relock all exits'
+  - 'portal home;go portal;wander;suicide'
+combatcommands:
+  - 'portal home;go portal;wander'
+activitylevel: 95
+character:
+  name: university janitor
+  description: 'The University Janitor is a meticulous and dedicated keeper of order, armed with an enormous ring of keys that jingles with every step. Dressed in practical work clothes with patches sewn over years of service, this steadfast guardian takes immense pride in maintaining the security of the academic realm. His weathered hands speak of countless hours spent ensuring every door, gate, and passage is properly secured. With keen eyes that miss nothing and an unwavering commitment to protocol, he methodically patrols the University grounds, checking and rechecking every lock with the precision of a master craftsman. Though stern in his duties, there''s a warmth in his demeanor that suggests he truly cares about protecting the institution and its occupants.'
+  raceid: 1
+  level: 15
+  gold: 25

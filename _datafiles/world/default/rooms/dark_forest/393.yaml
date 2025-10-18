@@ -18,4 +18,4 @@ spawninfo:
   respawnrate: 5 real minutes
 - mobid: 32
   message: A fungal growth emerges from the ground.
-  respawnrate: 1 real minutes
+  respawnrate: 4 rounds

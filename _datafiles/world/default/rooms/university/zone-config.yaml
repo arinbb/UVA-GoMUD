@@ -1,0 +1,11 @@
+name: University
+roomid: 2000
+autoscale:
+  minimum: 1
+  maximum: 5
+idlemessages:
+  - "The sound of distant laughter echoes through the halls."
+  - "A gentle breeze carries the scent of knowledge and possibility."
+  - "Time seems to stand still in this academic realm."
+musicfile: static/audio/music/university.mp3
+defaultbiome: city 

@@ -11,8 +11,9 @@ All commands follow that definition, where
 * `user` is the user object executing the command
 * `room` is the room object for the room the user is in while executing the command
 
-```
+## Example Command
 
+```
 func Glarble(rest string, user *users.UserRecord, room *rooms.Room, flags events.EventFlag) (bool, error) {
     
     room.SendText(`This glarble text goes out to all players in room`)
@@ -36,6 +37,22 @@ Each entry into `userCommands` defines:
 Must return two values:
 * bool - whether this was handled or should be allowed to continue down processing chain (and indicate a failed command if never gets handled)
 * error - An error with error message (for logging purposes)
-  
-TODO: More info.
+
+## Recent Additions
+
+### Submit Command
+The `submit` command allows players to send feedback directly to admin inboxes:
+- Players must have a note item in their inventory
+- Feedback is automatically routed to all admin users
+- Includes rich metadata (player info, location, timestamp)
+- Works for both online and offline admins
+
+### Enhanced Use Command
+The `use` command now supports dual syntax for item combinations:
+- `use <item1> <item2>` - direct combination
+- `use <item1> with <item2>` - descriptive combination
+- Both syntaxes produce identical results
+- Automatic recipe system for valid combinations
+
+## TODO: More info.
 

@@ -94,7 +94,8 @@ function onCommand(cmd, rest, user, room) {
 
 // If there is no book here, add the book item
 function onEnter(user, room) {
-    room.SetLocked("north", true);
+    // Grant this player access to the north exit (coming from room 901)
+    room.GrantDoorAccess("north", user.UserId);
     
     teacherMob = getTeacher(room);
     getDummy(room);

@@ -27,11 +27,10 @@ Level 4 - Map a 17x9 area, and enables the "wide" version.
 */
 func Map(rest string, user *users.UserRecord, room *rooms.Room, flags events.EventFlag) (bool, error) {
 
+	// Give all players basic mapping ability (level 1 equivalent)
 	skillLevel := user.Character.GetSkillLevel(skills.Map)
-
 	if skillLevel == 0 {
-		user.SendText("You don't know how to map.")
-		return true, errors.New(`you don't know how to map`)
+		skillLevel = 1 // Default to level 1 for all players
 	}
 
 	if rest == "sprawl" {
@@ -160,6 +159,23 @@ func Map(rest string, user *users.UserRecord, room *rooms.Room, flags events.Eve
 	}
 
 	c.OverrideSymbol(user.Character.RoomId, '@', `You`)
+
+	// Override biome symbols with generic symbols to prevent biome names from showing in legend
+	// This makes the map cleaner and less cluttered
+	// We'll override symbols for rooms that are likely to be in the current zone
+	// by using the mapper's room list instead of trying to get all zone rooms
+	if zMapper != nil {
+		// Get all rooms that the mapper knows about and override their biome symbols
+		for _, rid := range zMapper.CrawledRoomIds() {
+			if roomInfo := rooms.LoadRoom(rid); roomInfo != nil {
+				// Only override if the room doesn't have a custom map symbol
+				if roomInfo.MapSymbol == "" {
+					// Use generic symbols instead of biome names
+					c.OverrideSymbol(rid, '•', `Room`)
+				}
+			}
+		}
+	}
 
 	mapOutput := zMapper.GetLimitedMap(roomId, c)
 	if skillLevel > 4 {

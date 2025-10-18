@@ -1,0 +1,19 @@
+mobid: 1003
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say Make sure to check out our movable bookshelves!
+  - say The elevators are on the other side of the building.
+  - emote adjusts glasses while reading
+  - emote organizes books on the shelf
+activitylevel: 8
+character:
+  name: librarian
+  description: A work study student studying who can study for a physics exam and tell you where the elevators are at the same time.
+  raceid: 1
+  level: 1
+  alignment: 50
+  gold: 0 

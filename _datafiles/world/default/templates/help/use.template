@@ -1,11 +1,49 @@
 <ansi fg="black-bold">.:</ansi> <ansi fg="magenta">Help for </ansi><ansi fg="command">use</ansi>
 
-The <ansi fg="command">use</ansi> command uses items (if they are usable). For example, a sleeping bag.
+The <ansi fg="command">use</ansi> command allows you to interact with items in your inventory or in the room around you.
 
 <ansi fg="yellow">Usage: </ansi>
 
-  <ansi fg="command">use sleeping bag</ansi>
-  This would sleep in your sleepping bag.
+<ansi fg="black-bold">Single Item Usage:</ansi>
+  <ansi fg="command">use <item></ansi>
+  Use an item from your inventory or in the room.
 
-Find out more about referring to items by name by typing <ansi fg="command">help item-names</ansi>.
+<ansi fg="black-bold">Item Combinations:</ansi>
+  <ansi fg="command">use <item1> <item2></ansi>
+  <ansi fg="command">use <item1> with <item2></ansi>
+  
+  Both syntaxes work the same way. For example:
+  • <ansi fg="command">use metal handle</ansi>
+  • <ansi fg="command">use metal with handle</ansi>
+
+<ansi fg="yellow">How it works: </ansi>
+
+When you use a single item, the system checks if the item is usable and applies any effects (buffs, etc.) associated with it.
+
+When you use two items together, the system attempts to combine them according to available recipes. If successful, both items are consumed and a new item is created in your inventory.
+
+<ansi fg="yellow">Available combinations: </ansi>
+
+<ansi fg="black-bold">University Zone:</ansi>
+  • <ansi fg="itemname">coffee cup</ansi> + <ansi fg="itemname">goggles</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">flyer</ansi> + <ansi fg="itemname">magical broomstick</ansi> = <ansi fg="itemname">enhanced broomstick</ansi>
+
+<ansi fg="black-bold">AFC Workshop:</ansi>
+  • <ansi fg="itemname">plastic handle</ansi> + <ansi fg="itemname">shiny piece of metal</ansi> = <ansi fg="itemname">screwdriver</ansi>
+
+<ansi fg="black-bold">Amphitheatre Props:</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">waxy candle</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">lighter</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">rhinestones</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+
+<ansi fg="yellow">Notes: </ansi>
+
+• Both items must be in your inventory for combinations
+• You cannot combine an item with itself
+• The order of items doesn't matter
+• If items cannot be combined, you'll get an error message
+• The new item appears in your inventory immediately
+• Some items may have special scripting when used
+
+<ansi fg="magenta-bold">See also:</ansi> <ansi fg="command">help combine</ansi>, <ansi fg="command">help inventory</ansi>
 

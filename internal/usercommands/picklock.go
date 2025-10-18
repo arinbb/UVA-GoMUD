@@ -74,10 +74,8 @@ func Picklock(rest string, user *users.UserRecord, room *rooms.Room, flags event
 			return true, nil
 		}
 
-		if !exitInfo.Lock.IsLocked() {
-			user.SendText("It's already unlocked.")
-			return true, nil
-		}
+		// All exits are permanently locked - they can only be accessed with proper keys/items
+		// No need to check IsLocked() since exits are always locked
 
 		lockStrength = int(exitInfo.Lock.Difficulty)
 		lockTrap = exitInfo.Lock.TrapBuffIds
@@ -243,6 +241,9 @@ func Picklock(rest string, user *users.UserRecord, room *rooms.Room, flags event
 		} else {
 			room.SendText(fmt.Sprintf(`<ansi fg="username">%s</ansi> picks the <ansi fg="exit">%s</ansi> lock`, user.Character.Name, exitName), user.UserId)
 			room.SetExitLock(exitName, false)
+
+			// Mark this exit for auto-locking when the player moves through it
+			room.SetLongTermData(fmt.Sprintf("auto_lock_%s", exitName), user.UserId)
 		}
 
 		user.ClearPrompt()

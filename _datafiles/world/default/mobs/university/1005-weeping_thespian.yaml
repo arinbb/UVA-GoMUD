@@ -1,0 +1,19 @@
+mobid: 1005
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say Woe is me! The world a stage and we but players be.
+  - say A mask! A mask! My kingdom for a mask.
+  - emote wipes away tears dramatically
+  - emote gestures theatrically
+activitylevel: 10
+character:
+  name: weeping thespian
+  description: A promising young actor disguised as Rosalind, disguised again as Ganymede. The actor is forlorn, you see, because the mask required to play the role has lost its rhinestones. Can you help?
+  raceid: 1
+  level: 1
+  alignment: 40
+  gold: 0 

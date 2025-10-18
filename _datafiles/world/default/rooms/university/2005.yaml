@@ -1,0 +1,39 @@
+roomid: 2005
+zone: University
+title: Dark Alley (I)
+mapsymbol: A
+maplegend: Alley
+description: |-
+  You are in a dimly lit alley. The scent of magic hangs in the musty air thick as the dark pollen of an elf forest. Or the smell might be coming from the dumpster of rotting food, it's impossible to tell.
+
+  A streetlamp light flickers in the distance. You spot an elderly berobed wizard lurking in the corner. The flickering light strobes his movements into something disjointed and startling. It looks like he's moving toward you...
+
+  You hear a raspy whisper bounce off the bricks of the alley walls. "Come forth if you dare..."
+biome: city
+exits:
+  northwest:
+    roomid: 2008
+    exitmessage: Welcome to the underground, where the air is damp and steamy.
+    lock:
+      difficulty: 10
+      relockinterval: 1 real minute
+  south:
+    roomid: 2006
+  southwest:
+    roomid: 2001
+    exitmessage: You're heading back to the beginning...
+nouns:
+  bricks: Old red bricks that have seen better days.
+  dumpster: Full of week-old refuse. The bottom corners were rotted out by garbage
+    juice a long time ago.
+  magic: '*sniff sniff* Smells like magic.'
+  streetlamp: Flickering. Annoying. Eerie. Hey can somebody fix that lightbulb?
+spawninfo:
+- mobid: 1007
+  message: An elderly wizard in a robe appears, moving like a snake, but in the light
+    it looks like he's dancing the robot at an underground rave.
+  idlecommands:
+  - say Come forth if you dare
+  - emote moves in disjointed, startling patterns
+  - emote whispers raspily
+  respawnrate: 10 real seconds

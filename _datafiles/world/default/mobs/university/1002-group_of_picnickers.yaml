@@ -1,0 +1,22 @@
+mobid: 1002
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say Has anyone seen any good plays lately?
+  - say I can't remember the last time I went for a swim.
+  - say Have you seen Wicked?
+  - say I need caffeine.
+  - say Oh! To be a flower!
+  - emote strums ukulele lightly
+  - emote shares food from the picnic blanket
+activitylevel: 15
+character:
+  name: group of picnickers
+  description: A group of humans eating food that was prepared in one spot and then transported to another for consumption. They chat and laugh and connect with each other.
+  raceid: 1
+  level: 1
+  alignment: 60
+  gold: 5 

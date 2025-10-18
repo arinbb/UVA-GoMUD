@@ -5,7 +5,7 @@ colors:
   userid: black
   username: 11 # Bright yellow
   username-aggro: 124
-  username-downed: 8 # Bright black
+  username-downed: 240 # Changed from 8 (bright black) to 240 (medium grey)
   mobname: 51
   mobname-aggro: 9 # Bright red
   mobname-downed: 124
@@ -13,23 +13,23 @@ colors:
   spellname: magenta
   spell-text: 183
   nameprefix-pet: 10
-  role: 8
+  role: 240 # Changed from 8 (bright black) to 240 (medium grey)
   role-admin: 9
   role-mod: 1
   role-user: 2
-  role-guest: 8
+  role-guest: 240 # Changed from 8 (bright black) to 240 (medium grey)
   command: 6
   command-admin: 9
   skill: 11
   container: 12 # Bright blue
   exit: 10 # Bright green
-  secret-exit: 8 # Bright black
+  secret-exit: 240 # Changed from 8 (bright black) to 240 (medium grey)
   zone: 124
   map-shop: 2
   map-bank: 10
   map-you: 14
-  map-secret: 8 # Bright black
-  map-temple: 8 # Bright black BG
+  map-secret: 240 # Changed from 8 (bright black) to 240 (medium grey)
+  map-temple: 240 # Changed from 8 (bright black) to 240 (medium grey)
   mapbg-temple: 15 # Bright black
   map-water: 12 # Bright blue
   map-shore: 12 # Bright blue
@@ -41,8 +41,8 @@ colors:
   map-npc: 6 # Bright cyan
   map-here: 13 # Bright magenta
   room-description: 15
-  room-description-dark: 8
-  map-default: 8
+  room-description-dark: 240 # Changed from 8 (bright black) to 240 (medium grey)
+  map-default: 240 # Changed from 8 (bright black) to 240 (medium grey)
   map-room: 15 # Bright white
   map-target: 9 # Bright red
   map-city: 15 # Bright white
@@ -50,8 +50,8 @@ colors:
   map-house: 3
   map-mountains: 3
   map-wall:  cyan # Bright black
-  map-legend: 8
-  trail-dead: 8
+  map-legend: 240 # Changed from 8 (bright black) to 240 (medium grey)
+  trail-dead: 240 # Changed from 8 (bright black) to 240 (medium grey)
   trail-weak: 7
   trail-good: 2
   trail-warm: 1
@@ -59,7 +59,7 @@ colors:
   item: 2
   itemname: 2
   itemdesc: 79
-  item-stashed: 8
+  item-stashed: 240 # Changed from 8 (bright black) to 240 (medium grey)
   questname: 6
   xp: 11 # Bright yellow
   experience: 11 # Bright yellow
@@ -74,17 +74,17 @@ colors:
   shop-trade: 2
   shop-pet-type: 215
   shop-enchantment: 147
-  uses-left: 8 # Bright black
+  uses-left: 240 # Changed from 8 (bright black) to 240 (medium grey)
   holy: 21
   good: 27
   virtuous: 39
   lawful: 51
-  neutral: 7 # bright black
+  neutral: 240 # Changed from 7 (bright black) to 240 (medium grey)
   misguided: 226
   corrupt: 214
   evil: 202
   unholy: 196
-  item-nothing: 237 # darkish black
+  item-nothing: 240 # Changed from 237 (darkish black) to 240 (medium grey)
   item-flags: 7 # light gray
   item-enchanted: 147
   item-cursed: 54

@@ -1,0 +1,7 @@
+itemid: 30212
+name: lightbulb
+namesimple: lightbulb
+description: a fresh lightbulb. Always good to have a spare. (possible to take without depleting? So that anyone can always take a lightbulb?)
+type: object
+subtype: inventory
+value: 5 

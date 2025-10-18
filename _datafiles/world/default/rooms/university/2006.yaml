@@ -1,0 +1,34 @@
+roomid: 2006
+zone: University
+title: Garden
+mapsymbol: G
+maplegend: Garden
+description: You have entered the secret garden. You see the meticulously maintained
+  grass and smell the fresh scent of new mulch around the carefully curated plants.
+  You kneel down to better smell the new mulch, and only at the last second decide
+  against scooping a handful into your mouth. Good for you. Just beyond a single,
+  beautiful flower, you see a projector pointed at a projector screen.
+biome: city
+exits:
+  north:
+    roomid: 2005
+  northwest:
+    roomid: 2001
+    exitmessage: You're going back to the start...
+  west:
+    roomid: 2004
+    exitmessage: To the stage! For ACTING!
+nouns:
+  carefully curated plants: Various plants arranged with artistic precision.
+  flower: Beautiful. Fleeting. Unapologetic for its purposeless existence.
+  new mulch: A dark brown mixture of organic earth materials. Smells so good you can
+    almost taste it. But it's, like, decaying.
+  projector: It's got a big button that says "Use me." Maybe give it a try?
+  projector screen: Rectangular. Weather-proof. The kind used to watch movies outside.
+spawninfo:
+- itemid: 30230
+  respawnrate: 4 rounds
+- itemid: 30231
+  respawnrate: 2 real minutes
+mutators:
+- mutatorid: death-recovery

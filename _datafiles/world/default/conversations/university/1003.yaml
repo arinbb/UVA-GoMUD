@@ -1,0 +1,10 @@
+- 
+  Supported:
+    "*": ["*"]
+  Conversation:
+    - ["#1 says: Welcome to Shannon Library! I'm here to help you find what you need."]
+    - ["#2 says: Thanks! I'm looking for some books."]
+    - ["#1 says: We have a great selection! Check out the bookshelf over there."]
+    - ["#1 says: The computer on the desk might be useful too, if you have the right password."]
+    - ["#2 says: What about the elevators?"]
+    - ["#1 says: Oh, they're on the other side of the building. But you might want to explore here first!"] 

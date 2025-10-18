@@ -1,0 +1,7 @@
+itemid: 30221
+name: book of the game map
+namesimple: book
+description: A book that shows you a map of this realm. Type <ansi fg="command">map</ansi> to see a visual representation of your current location and surrounding areas. This can help you navigate and discover new places to explore.
+type: object
+subtype: inventory
+value: 10 

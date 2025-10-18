@@ -1232,8 +1232,8 @@ func (c *Character) ApplyHealthChange(healthChange int) int {
 		// Don't allow players to drop under -5 in a single hit.
 		if newHealth < -5 && oldHealth > 0 {
 			newHealth = -5
-		} else if newHealth <= -10 {
-			newHealth = -10
+		} else if newHealth <= -1 {
+			newHealth = -1
 		}
 	} else if newHealth > c.HealthMax.Value {
 		newHealth = c.HealthMax.Value

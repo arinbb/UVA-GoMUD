@@ -1,0 +1,53 @@
+roomid: 2004
+zone: University
+title: Amphitheatre
+mapsymbol: T
+maplegend: Theatre
+description: |-
+  You walk down steep stone steps of the Greek-style Amphitheatre and come to stand in a semi-circle of soft grass in front of a well-worn stone stage. Upon the stage you see two people and a table. One person is crying, the weeping Thespian.
+
+  The other person is frantically searching through her pockets, looking for something. She is the Propmaster. Between them is a long table full of props. They call it the props table.
+biome: city
+containers:
+  magic pocket:
+    recipes: {30206: [30213, 30214, 30215, 30216]}
+exits:
+  east:
+    roomid: 2006
+  north:
+    roomid: 2002
+    lock:
+      difficulty: 32
+      relockinterval: 1 real minute
+  northeast:
+    roomid: 2001
+    exitmessage: You're heading back to the start....
+nouns:
+  props table: A long table full of props. There is a simple mask, a waxy candle,
+    a small lighter, and a variety of glittering rhinestones.
+  stage: A concrete shelf to stand upon and bounce your speechified truths off of.
+  stone steps: Steep steps leading down into the amphitheatre.
+spawninfo:
+- itemid: 30213
+  respawnrate: 4 rounds
+- itemid: 30214
+  respawnrate: 4 rounds
+- itemid: 30215
+  respawnrate: 4 rounds
+- itemid: 30216
+  respawnrate: 4 rounds
+- mobid: 1005
+  message: A promising young actor disguised as Rosalind, disguised again as Ganymede
+    appears.
+  idlecommands:
+  - say Woe is me! The world a stage and we but players be.
+  - say A mask! A mask! My kingdom for a mask.
+  - emote wipes away tears dramatically
+  respawnrate: 15 real minutes
+- mobid: 1006
+  message: The Prop master wears a large coat with magic pockets appears.
+  idlecommands:
+  - say I could've sworn it was around here somewhere...
+  - say If I could just make some kind of jewel glue...
+  - emote searches through pockets frantically
+  respawnrate: 15 real minutes

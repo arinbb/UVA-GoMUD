@@ -1,0 +1,17 @@
+itemid: 30204
+name: magical broomstick
+namesimple: broomstick
+description: A broomstick floating in mid-air. Kind of hovering. Looks magic. This thing's gonna take you places. Maybe not places you want to go... You should <ansi fg="command">wield</ansi> this powerful weapon to defeat the elderly wizard!
+type: weapon
+subtype: melee
+hands: 2
+damage:
+  diceroll: 3d8+15
+  attacks: 1
+uses: 0
+value: 100
+adjectives:
+  - "magical"
+  - "floating"
+  - "powerful"
+ 

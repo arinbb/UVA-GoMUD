@@ -69,7 +69,7 @@ func Lock(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 
 			room.PlaySound(`change`, `other`)
 
-			user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to lock the <ansi fg="container">%s</ansi>, and add it to your key ring for the future.`, itmSpec.Name, containerName))
+			user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to lock the <ansi fg="container">%s</ansi>, and make a mental note of its use.`, itmSpec.Name, containerName))
 			room.SendText(
 				fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to lock the <ansi fg="container">%s</ansi>.`, user.Character.Name, containerName),
 				user.UserId)
@@ -83,7 +83,8 @@ func Lock(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 
 		exitInfo, _ := room.GetExitInfo(exitName)
 
-		if exitInfo.Lock.IsLocked() {
+		// All exits are permanently locked - they can only be accessed with proper keys/items
+		if exitInfo.HasLock() {
 			user.SendText("That's already locked.")
 			return true, nil
 		}
@@ -125,7 +126,7 @@ func Lock(rest string, user *users.UserRecord, room *rooms.Room, flags events.Ev
 
 			room.PlaySound(`change`, `other`)
 
-			user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to lock the <ansi fg="exit">%s</ansi> exit, and add it to your key ring for the future.`, itmSpec.Name, exitName))
+			user.SendText(fmt.Sprintf(`You use your <ansi fg="item">%s</ansi> to lock the <ansi fg="exit">%s</ansi> exit, and make a mental note of its use.`, itmSpec.Name, exitName))
 			room.SendText(
 				fmt.Sprintf(`<ansi fg="username">%s</ansi> uses a key to lock the <ansi fg="exit">%s</ansi> exit.`, user.Character.Name, exitName),
 				user.UserId)

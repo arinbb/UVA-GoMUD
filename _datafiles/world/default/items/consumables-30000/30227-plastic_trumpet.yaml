@@ -1,0 +1,7 @@
+itemid: 30227
+name: plastic trumpet
+namesimple: trumpet
+description: The keys are stuck so it only plays one note. But, OH! What a note!
+type: object
+subtype: ingredient
+value: 8 

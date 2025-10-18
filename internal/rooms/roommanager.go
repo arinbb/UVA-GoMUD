@@ -369,7 +369,9 @@ func GetRoomWithMostItems(skipRecentlyVisited bool, minimumItemCt int, minimumGo
 
 		iCt := len(cRoom.Items)
 
-		if iCt < minimumItemCt && cRoom.Gold < minimumGoldCt {
+		// Skip if both item and gold thresholds are not met
+		// If minimumGoldCt is 0, only check items
+		if iCt < minimumItemCt && (minimumGoldCt > 0 && cRoom.Gold < minimumGoldCt) {
 			continue
 		}
 
@@ -738,6 +740,11 @@ func BuildRoom(fromRoomId int, exitName string, mapDirection ...string) (room *R
 	if exitMapDirection != exitName {
 		newExit.MapDirection = exitMapDirection
 	}
+
+	// Add default lock to all exits - they are permanently locked by default
+	newExit.Lock.Difficulty = 10                  // Default difficulty for exit locks
+	newExit.Lock.RelockInterval = "1 real minute" // Quick relock time for security
+
 	fromRoom.Exits[exitName] = newExit
 
 	// Add the new room to memory.
@@ -780,6 +787,11 @@ func ConnectRoom(fromRoomId int, toRoomId int, exitName string, mapDirection ...
 	if exitMapDirection != exitName {
 		newExit.MapDirection = exitMapDirection
 	}
+
+	// Add default lock to all exits - they are permanently locked by default
+	newExit.Lock.Difficulty = 10                  // Default difficulty for exit locks
+	newExit.Lock.RelockInterval = "1 real minute" // Quick relock time for security
+
 	fromRoom.Exits[exitName] = newExit
 
 	SaveRoomTemplate(*fromRoom)

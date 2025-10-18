@@ -1,0 +1,7 @@
+itemid: 30215
+name: lighter
+namesimple: lighter
+description: The lighter can cause fires or melt things. Better hand it off to someone who knows what they're doing.
+type: object
+subtype: ingredient
+value: 2 

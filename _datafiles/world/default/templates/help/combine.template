@@ -1,0 +1,34 @@
+<ansi fg="black-bold">.:</ansi> <ansi fg="magenta">Help for </ansi><ansi fg="command">combine</ansi>
+
+The <ansi fg="command">combine</ansi> command allows you to combine two items from your inventory to create a new item.
+
+<ansi fg="yellow">Usage: </ansi>
+
+  <ansi fg="command">combine coffee cup goggles</ansi>
+  Combine a coffee cup with goggles to create a bedazzled mask.
+
+<ansi fg="yellow">How it works: </ansi>
+
+When you use the combine command, the system checks if the two items you specified can be combined. If they can, both items are consumed and a new item is created in your inventory.
+
+<ansi fg="yellow">Available combinations: </ansi>
+
+<ansi fg="black-bold">University Zone:</ansi>
+  • <ansi fg="itemname">coffee cup</ansi> + <ansi fg="itemname">goggles</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">flyer</ansi> + <ansi fg="itemname">magical broomstick</ansi> = <ansi fg="itemname">enhanced broomstick</ansi>
+  • <ansi fg="itemname">plastic handle</ansi> + <ansi fg="itemname">shiny piece of metal</ansi> = <ansi fg="itemname">screwdriver</ansi>
+
+<ansi fg="black-bold">Amphitheatre Props:</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">waxy candle</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">lighter</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+  • <ansi fg="itemname">mask</ansi> + <ansi fg="itemname">rhinestones</ansi> = <ansi fg="itemname">bedazzled mask</ansi>
+
+<ansi fg="yellow">Notes: </ansi>
+
+• Both items must be in your inventory
+• You cannot combine an item with itself
+• The order of items doesn't matter (e.g., "combine coffee cup goggles" works the same as "combine goggles coffee cup")
+• If the items cannot be combined, you'll get an error message
+• The new item appears in your inventory immediately
+
+<ansi fg="magenta-bold">See also:</ansi> <ansi fg="command">help use</ansi>, <ansi fg="command">help inventory</ansi>

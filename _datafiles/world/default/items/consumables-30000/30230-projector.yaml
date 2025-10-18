@@ -1,0 +1,8 @@
+itemid: 30230
+name: projector
+namesimple: projector
+description: A projector pointed at a projector screen. It has a big button that says "Push. Play." Maybe push it?
+type: object
+subtype: usable
+uses: 0
+value: 50

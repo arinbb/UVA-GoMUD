@@ -1,0 +1,40 @@
+roomid: 2003
+zone: University
+title: Aquatic & Fitness Center (AFC)
+mapsymbol: P
+maplegend: Pool
+description: |-
+  You are in the pool area of the Aquatic & Fitness Center. Around you are high ceilings with windows of golden light shining through. You are standing by the deep end of a big swimming pool. Next to you is a ladder to the high dive board.
+
+  At the bottom of the pool you see a rubber duck, a shiny piece of metal, and a grate. At the shallow end of the pool is a lifeguard. Always helpful to check with a lifeguard before swimming.
+
+  <ansi fg="yellow">Tip: The lifeguard might have some useful advice if you ask nicely.</ansi>
+biome: city
+exits:
+  east:
+    roomid: 2001
+    exitmessage: You're going back to the start...
+  north:
+    roomid: 2007
+    exitmessage: A dimly lit alley... it looks like someone's been here already.
+    lock:
+      difficulty: 10
+      relockinterval: 1 real minute
+nouns:
+  grate: Sealed shut with screws. Who knows what's on the other side?
+  ladder: A metal ladder leading up to the high dive board.
+  rubber duck: Perfect for bath time. Maybe not so necessary here.
+  shiny piece of metal: Hmmm. Almost looks like a screwdriver without a handle. I
+    wonder if anyone's got a handle...
+spawninfo:
+- itemid: 30210
+  respawnrate: 4 rounds
+- mobid: 1004
+  message: Red trunks. Broad-brimmed hat. Nose covered in sunscreen (even indoors).
+    You know, a lifeguard appears.
+  idlecommands:
+  - say The higher you go in life the further you fall.
+  - say Always check the water before diving.
+  - say Safety first, fun second!
+  - emote adjusts broad-brimmed hat
+  respawnrate: 15 real minutes

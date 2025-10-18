@@ -1,0 +1,19 @@
+mobid: 1006
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say I could've sworn it was around here somewhere...
+  - say If I could just make some kind of jewel glue...
+  - emote searches through pockets frantically
+  - emote rummages through the props table
+activitylevel: 12
+character:
+  name: propmaster
+  description: The Prop master wears a large coat with magic pockets. She can make anything an actor needs, as long as she has the right ingredients.
+  raceid: 1
+  level: 1
+  alignment: 50
+  gold: 0 

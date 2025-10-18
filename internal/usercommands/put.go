@@ -138,5 +138,84 @@ func Put(rest string, user *users.UserRecord, room *rooms.Room, flags events.Eve
 
 	room.Containers[containerName] = container
 
+	// Special check for beach bucket mechanism in Steam Tunnels
+	if room.RoomId == 2008 && containerName == "beach bucket" {
+		checkBeachBucketMechanism(room)
+	}
+
 	return true, nil
+}
+
+// Special function to check the beach bucket mechanism in the Steam Tunnels
+func checkBeachBucketMechanism(room *rooms.Room) {
+	// Debug logging
+	fmt.Printf("DEBUG: checkBeachBucketMechanism called for room %d\n", room.RoomId)
+
+	// Check if the puzzle has already been completed
+	if room.GetTempData("north_door_unlocked") != nil {
+		fmt.Printf("DEBUG: Puzzle already completed, returning\n")
+		return
+	}
+
+	// Check the beach bucket container
+	if bucket, exists := room.Containers["beach bucket"]; exists {
+		fmt.Printf("DEBUG: Beach bucket found with %d items\n", len(bucket.Items))
+
+		// Track which of the accepted items are in the bucket
+		acceptedItems := make(map[string]bool)
+
+		// Check items in the bucket
+		for _, item := range bucket.Items {
+			itemName := strings.ToLower(item.NameSimple())
+			fmt.Printf("DEBUG: Item in bucket: '%s' (ID: %d)\n", itemName, item.ItemId)
+
+			// Check if this is one of our accepted items
+			switch itemName {
+			case "pineapple", "pickaxe", "tee", "chicken", "trumpet":
+				acceptedItems[itemName] = true
+				fmt.Printf("DEBUG: Accepted item found: %s\n", itemName)
+			}
+		}
+
+		fmt.Printf("DEBUG: Total accepted items: %d\n", len(acceptedItems))
+
+		// If we have at least 2 different accepted items, give the key item to the puzzle solver
+		if len(acceptedItems) >= 2 {
+			fmt.Printf("DEBUG: Triggering beach bucket mechanism - giving pencil and paper key to puzzle solver\n")
+
+			// DON'T unlock the door globally - let the key system handle it
+			// The door should remain locked, and only players with the key can pass
+
+			// Mark as completed to prevent re-triggering
+			room.SetTempData("north_door_unlocked", true)
+
+			// Clear the bucket since the mechanism is spent
+			bucket.Items = []items.Item{}
+			room.Containers["beach bucket"] = bucket
+
+			// Create and give the pencil and paper key item to the player
+			pencilAndPaper := items.New(30208) // pencil and paper key item
+			fmt.Printf("DEBUG: Created pencil and paper item with ID: %d\n", pencilAndPaper.ItemId)
+
+			// Find the player who triggered this (we'll give it to the first player in the room)
+			// This is a limitation of the current system - ideally we'd track who put the items
+			playerIds := room.GetPlayers()
+			fmt.Printf("DEBUG: Found %d players in room\n", len(playerIds))
+
+			for _, userId := range playerIds {
+				if user := users.GetByUserId(userId); user != nil {
+					fmt.Printf("DEBUG: Giving pencil and paper to user %d (%s)\n", userId, user.Character.Name)
+					user.Character.StoreItem(pencilAndPaper)
+					user.SendText("The beach bucket glows and produces a <ansi fg=\"itemname\">pencil and paper</ansi> key item!")
+					user.SendText("You feel the magic of the steam tunnels has granted you access to the northern passage.")
+					break // Give to first player found
+				}
+			}
+
+			// Announce the completion
+			room.SendText("A mystical energy fills the steam tunnels as the beach bucket completes its ancient ritual!")
+			room.SendText("The beach bucket glows briefly and then empties itself, its magic spent.")
+			room.PlaySound("change", "other")
+		}
+	}
 }

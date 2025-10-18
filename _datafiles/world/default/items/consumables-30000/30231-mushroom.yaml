@@ -1,0 +1,10 @@
+itemid: 30231
+name: mushroom
+namesimple: mushroom
+description: A vibrant, colorful mushroom that seems to pulse with an otherworldly energy. Its cap shimmers with iridescent hues that shift and change as you look at it.
+type: food
+subtype: edible
+value: 15
+uses: 1
+buffids:
+  - 41

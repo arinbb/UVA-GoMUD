@@ -1,0 +1,8 @@
+buffid: 41
+name: Rainbow Vision
+description: Your vision is filled with vibrant, shifting rainbow colors.
+secret: false
+triggerrate: 1 real minute
+triggercount: 1
+flags:
+  - rainbow-vision

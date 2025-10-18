@@ -1,0 +1,9 @@
+itemid: 30211
+name: screwdriver
+namesimple: screwdriver
+description: Made by combining plastic handle with shiny metal. Can open the metal grate to Dark Alley II.
+type: key
+subtype: generic
+uses: 1
+value: 8
+keylockid: 2003-north 

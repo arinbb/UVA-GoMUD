@@ -1,0 +1,24 @@
+mobid: 1004
+zone: University
+itemdropchance: 100
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say The higher you go in life the further you fall.
+  - say Always check the water before diving.
+  - say Safety first, fun second!
+  - say Sometimes things work better together than apart.
+  - say I found some interesting items around here.
+  - emote adjusts broad-brimmed hat
+  - emote applies more sunscreen
+activitylevel: 12
+character:
+  name: lifeguard
+  description: Red trunks. Broad-brimmed hat. Nose covered in sunscreen (even indoors). You know, a lifeguard.
+  raceid: 1
+  level: 1
+  alignment: 60
+  gold: 0
+  items:
+    - itemid: 30209  # plastic handle 

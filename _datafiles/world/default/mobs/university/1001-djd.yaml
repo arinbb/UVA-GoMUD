@@ -1,0 +1,19 @@
+mobid: 1001
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say My favorite trick is the Rock N' Roll.
+  - say The seats are supposed to move.
+  - emote bounces on the skateboard
+  - emote balances on one foot
+activitylevel: 10
+character:
+  name: djd
+  description: A life-size, stick-figure bobblehead figurine balancing upon a skateboard with one foot.
+  raceid: 1
+  level: 1
+  alignment: 50
+  gold: 0 

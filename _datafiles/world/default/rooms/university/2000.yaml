@@ -1,0 +1,36 @@
+roomid: 2000
+zone: University
+title: Bryan Hall 310
+description: You are locked in a windowless classroom. A chalkboard runs along the
+  far wall. Long desks are arranged in a rectangle. A water bottle sits underneath
+  one. In the middle of the rectangle is a glowing orb. In the corner of the room
+  is a stack of wheelie chairs. The goal is to get out into the world. Welcome to
+  your quest.  Look. Use. Pick up. Explore. Try.  See what you find on your journey.
+mapsymbol: C
+maplegend: Classroom
+biome: city
+exits:
+  north:
+    roomid: 2001
+    exitmessage: With a running start, you glide through the door on your wheelie
+      chair.
+    lock:
+      difficulty: 10
+      relockinterval: 1 real minute
+nouns:
+  chalkboard: Old school. A chalkboard with chalk dust on it.
+  glowing orb: A glowing collection of the thoughts that come together in conversation.
+  stack of wheelie chairs: A stack of ergonomic chairs with wheels. One could be useful
+    for getting around.
+  water bottle: A water bottle somebody left in the classroom.
+spawninfo:
+- itemid: 30200
+  respawnrate: 5 real seconds
+- mobid: 1001
+  message: A life-size, stick-figure bobblehead figurine balancing upon a skateboard
+    with one foot appears.
+  idlecommands:
+  - say My favorite trick is the Rock N' Roll.
+  - say The seats are supposed to move.
+  - emote balances on the skateboard.
+  respawnrate: 15 real minutes

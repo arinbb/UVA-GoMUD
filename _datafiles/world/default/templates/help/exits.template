@@ -1,4 +1,25 @@
 <ansi fg="black-bold">.:</ansi> <ansi fg="magenta">Help for </ansi><ansi fg="command">exits</ansi>
 
-The <ansi fg="command">exits</ansi> command tells what known exits are in the room.
+The <ansi fg="command">exits</ansi> command displays all available exits from your current room.
+
+<ansi fg="yellow">Usage: </ansi>
+
+  <ansi fg="command">exits</ansi>
+  Shows all exits, including their lock status and any special properties.
+
+<ansi fg="yellow">What it shows: </ansi>
+
+• <ansi fg="exit">Normal exits</ansi> - Standard room connections
+• <ansi fg="secret-exit">(Secret exits)</ansi> - Hidden or concealed exits
+• <ansi fg="exit">Locked exits</ansi> - Exits that require keys or lockpicking
+• <ansi fg="exit">Temporary exits</ansi> - Exits that appear/disappear based on conditions
+
+<ansi fg="yellow">Examples: </ansi>
+
+  <ansi fg="exit">north</ansi> - Basic exit to the north
+  <ansi fg="exit">(secret)</ansi> - Hidden exit (may require discovery)
+  <ansi fg="exit">east (locked)</ansi> - Locked exit to the east
+  <ansi fg="exit">portal</ansi> - Temporary or magical exit
+
+<ansi fg="magenta-bold">See also:</ansi> <ansi fg="command">help look</ansi>, <ansi fg="command">help go</ansi>
 

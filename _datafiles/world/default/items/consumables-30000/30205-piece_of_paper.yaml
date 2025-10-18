@@ -1,0 +1,9 @@
+itemid: 30205
+name: piece of paper
+namesimple: paper
+description: A printed out piece of paper. Your hardcopy ticket to the underground.
+type: key
+subtype: generic
+uses: 1
+value: 1
+keylockid: 2002-north 

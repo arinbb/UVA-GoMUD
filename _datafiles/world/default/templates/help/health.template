@@ -19,7 +19,7 @@ Health will change color to reflect how good/bad your health state is:
 
 At <ansi fg="red">0 HP</ansi>, you will drop to the floor and slowly bleed out.
 
-At <ansi fg="red">-10 HP</ansi>, you will die. When you die, all gear you posess drops to the ground.
+At <ansi fg="red">-1 HP</ansi>, you will die. When you die, all gear you posess drops to the ground.
 
 Health is calculated based on: 
  - Level

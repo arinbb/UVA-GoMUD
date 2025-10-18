@@ -1,0 +1,28 @@
+roomid: 2009
+zone: University
+title: Orb of Learning
+description: |-
+  You have entered a glowing, ethereal orb. Through an opaque and wavy cloud, you can make out what looks like a classroom. It looks like a dream recorded with old video technology. You are somewhere else.
+
+  Inside the room and outside of it. On your own and yet connected to something bigger than yourself.
+
+  This is the Orb of Learning, where students reflect on their journey. Use the SUBMIT command to write your response to the following questions: How did you get here? Who did you meet? What did you notice on your journey? So what?
+
+  The ethereal light pulses gently, responding to your presence. You can sense the collective wisdom of countless students who have passed through this mystical space.
+mapsymbol: O
+maplegend: Orb
+biome: city
+exits:
+  south:
+    roomid: 2008
+nouns:
+  classroom: A familiar yet alien learning space that exists beyond normal reality.
+  cloud: The wavy, opaque cloud shifts and swirls, revealing glimpses of learning
+    beyond.
+  ethereal: The ethereal nature of this realm makes everything feel both real and
+    dreamlike.
+  ethereal orb: A glowing, otherworldly sphere that seems to contain infinite knowledge.
+  light: Ethereal light surrounds you, responding to your thoughts and emotions.
+  opaque cloud: A wavy, dreamlike mist that obscures and reveals simultaneously.
+  orb: The ethereal orb pulses with an otherworldly light, containing infinite knowledge.
+  wisdom: The collective wisdom of countless students permeates this space.

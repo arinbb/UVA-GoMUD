@@ -196,10 +196,8 @@ func (r ScriptRoom) GetExits() []map[string]any {
 func (r ScriptRoom) IsLocked(exitName string) bool {
 
 	if exitInfo, ok := r.roomRecord.GetExitInfo(exitName); ok {
-		if !exitInfo.HasLock() {
-			return false
-		}
-		return exitInfo.Lock.IsLocked()
+		// All exits are permanently locked - they can only be accessed with proper keys/items
+		return exitInfo.HasLock()
 	}
 
 	return false
@@ -214,6 +212,23 @@ func (r ScriptRoom) SetLocked(exitName string, lockIt bool) {
 		}
 
 	}
+}
+
+// GrantDoorAccess grants a specific player access to a locked exit
+func (r ScriptRoom) GrantDoorAccess(exitName string, userId int) {
+	fmt.Printf("DEBUG: ScriptRoom.GrantDoorAccess called - exitName=%s, userId=%d, roomId=%d\n", exitName, userId, r.roomId)
+	rooms.DoorAccess.GrantDoorAccess(r.roomRecord, exitName, userId)
+	fmt.Printf("DEBUG: ScriptRoom.GrantDoorAccess completed\n")
+}
+
+// RevokeDoorAccess revokes a specific player's access to a locked exit
+func (r ScriptRoom) RevokeDoorAccess(exitName string, userId int) {
+	rooms.DoorAccess.RevokeDoorAccess(r.roomRecord, exitName, userId)
+}
+
+// HasDoorAccess checks if a specific player has access to a locked exit
+func (r ScriptRoom) HasDoorAccess(exitName string, userId int) bool {
+	return rooms.DoorAccess.HasDoorAccess(r.roomRecord, exitName, userId)
 }
 
 // Returns a list of userIds found to have the questId

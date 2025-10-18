@@ -1,0 +1,7 @@
+- 
+  Supported:
+    "mutant gecko": ["mutant gecko"]
+  Conversation:
+    - ["#1 sayto #2 That's a new combo for me! Yo, sometimes it's hard to remember how to play, right?"]
+    - ["#1 sayto #2 You just gotta, like, try, y'know? Easier down here."]
+    - ["#1 emote pops a wicked ollie into a power slide"] 

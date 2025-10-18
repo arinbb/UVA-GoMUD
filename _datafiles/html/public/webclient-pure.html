@@ -262,54 +262,55 @@
                     return;
                 }
 
-                if ( !GMCPWindows['Comm'] && GMCPWindows['Comm'] !== false ) {
-
-                    GMCPWindows['Comm'] = new WinBox({ title: "Communications",
-                                            mount: document.getElementById("comm-output"),
-                                            background: "#1c6b60", border: 1,
-                                            x: "right", y: 450,
-                                            width:363,  height:20+290,
-                                            header: 20,
-                                            bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
-                                            // end limit position range
-                                            onclose: force => { GMCPWindows['Comm'] = false; return false; },
-                                        });
-                    
-                    GMCPWindows['Comm'].Message = function(channelName, fromName, fromSource, message) {
-
-                        // add new text output                
-                        var tab = document.getElementById("comm-tab-"+channelName);
-                        var panel = document.getElementById("comm-"+channelName);
-
-                        if ( tab.classList.contains('active') ) {
-                            tab.dataset.unread = 0;
-                            tab.innerText = tab.dataset.label;
-                        } else {
-                            tab.dataset.unread = parseInt(tab.dataset.unread)+1;
-                            tab.innerText = tab.dataset.label + "(" + String(tab.dataset.unread) + ")";
-                        }                 
-
-                        var p = document.createElement('p');
-                        p.innerHTML =   '<span class="text-name '+fromSource+'">' + 
-                                            fromName + 
-                                        '</span>: ' + 
-                                        '<span class="text-body '+fromSource+'">' + 
-                                            message + 
-                                        '</span>';
-                        panel.appendChild(p);
-        
-                        // clean up overflow
-                        panelContainer = GMCPWindows['Comm'].window;
-                        while (panel.scrollHeight > panelContainer.clientHeight-58) {
-                            if ( panel.childElementCount < 1) {
-                                break;
-                            }
-                            panel.removeChild(panel.firstElementChild);
-                        }
-                        
-                    };
-
-                }
+                // DISABLED: Communications window no longer opens by default
+                // if ( !GMCPWindows['Comm'] && GMCPWindows['Comm'] !== false ) {
+                //
+                //     GMCPWindows['Comm'] = new WinBox({ title: "Communications",
+                //                             mount: document.getElementById("comm-output"),
+                //                             background: "#1c6b60", border: 1,
+                //                             x: "right", y: 450,
+                //                             width:363,  height:20+290,
+                //                             header: 20,
+                //                             bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
+                //                             // end limit position range
+                //                             onclose: force => { GMCPWindows['Comm'] = false; return false; },
+                //                         });
+                //     
+                //     GMCPWindows['Comm'].Message = function(channelName, fromName, fromSource, message) {
+                //
+                //         // add new text output                
+                //         var tab = document.getElementById("comm-tab-"+channelName);
+                //         var panel = document.getElementById("comm-"+channelName);
+                //
+                //         if ( tab.classList.contains('active') ) {
+                //             tab.dataset.unread = 0;
+                //             tab.innerText = tab.dataset.label;
+                //         } else {
+                //             tab.dataset.unread = parseInt(tab.dataset.unread)+1;
+                //             tab.innerText = tab.dataset.label + "(" + String(tab.dataset.unread) + ")";
+                //         }                 
+                //
+                //         var p = document.createElement('p');
+                //         p.innerHTML =   '<span class="text-name '+fromSource+'">' + 
+                //                             fromName + 
+                //                         '</span>: ' + 
+                //                         '<span class="text-body '+fromSource+'">' + 
+                //                             message + 
+                //                         '</span>';
+                //         panel.appendChild(p);
+                //
+                //         // clean up overflow
+                //         panelContainer = GMCPWindows['Comm'].window;
+                //         while (panel.scrollHeight > panelContainer.clientHeight-58) {
+                //             if ( panel.childElementCount < 1) {
+                //                 break;
+                //             }
+                //             panel.removeChild(panel.firstElementChild);
+                //         }
+                //         
+                //     };
+                //
+                // }
 
                 if ( GMCPWindows['Comm'] === false ) {
                     return;
@@ -325,35 +326,36 @@
                     return;
                 }
 
-                if ( !GMCPWindows['Map'] && GMCPWindows['Map'] !== false ) {
-
-                    GMCPWindows['Map'] = new WinBox({ title: "Map",
-                                            mount: document.getElementById("map-render"),
-                                            background: "#1c6b60",
-                                            border: 1,
-                                            x: "right",
-                                            y: 66,
-                                            width:363,
-                                            height:20+363,
-                                            header: 20,
-                                            bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
-                                            // end limit position range
-                                            onclose: force => { GMCPWindows['Map'] = false; return false; },
-                                            oncreate: ops => {
-
-                                            var mapOptions = {  cellSize: 80,
-                                                                cellMargin: 80,
-                                                                initialZoom: 0.5 };
-                                            //mapOptions.onRoomClick = function(r) { alert(`Room ${r.RoomId} clicked`); }
-
-                                            gr = new RoomGridSVG('#map-render', mapOptions);
-
-
-                                            },
-                                        });
-
-
-                }
+                // DISABLED: Map window no longer opens by default
+                // if ( !GMCPWindows['Map'] && GMCPWindows['Map'] !== false ) {
+                //
+                //     GMCPWindows['Map'] = new WinBox({ title: "Map",
+                //                             mount: document.getElementById("map-render"),
+                //                             background: "#1c6b60",
+                //                             border: 1,
+                //                             x: "right",
+                //                             y: 66,
+                //                             width:363,
+                //                             height:20+363,
+                //                             header: 20,
+                //                             bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
+                //                             // end limit position range
+                //                             onclose: force => { GMCPWindows['Map'] = false; return false; },
+                //                             oncreate: ops => {
+                //
+                //                             var mapOptions = {  cellSize: 80,
+                //                                                 cellMargin: 80,
+                //                                                 initialZoom: 0.5 };
+                //                             //mapOptions.onRoomClick = function(r) { alert(`Room ${r.RoomId} clicked`); }
+                //
+                //                             gr = new RoomGridSVG('#map-render', mapOptions);
+                //
+                //
+                //                             },
+                //                         });
+                //
+                //
+                // }
 
                 if ( GMCPWindows['Map'] === false ) {
                     return;
@@ -450,21 +452,22 @@
                     return;
                 }
                 
-                if ( !GMCPWindows['Char.Vitals'] && GMCPWindows['Char.Vitals'] !== false ) {
-
-                    GMCPWindows['Char.Vitals'] = new WinBox({ title: "Vitals",
-                                                              mount: document.getElementById("vitals-bars"),
-                                                              background: "#1c6b60",
-                                                              border: 1,
-                                                              x: window.innerWidth-300-63,//"right",
-                                                              y: 0,
-                                                              width:300,
-                                                              height:20+40,
-                                                              header: 20,
-                                                              bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
-                                                              onclose: force => { GMCPWindows['Char.Vitals'] = false; return false; },
-                                                            });
-                }
+                // DISABLED: Vitals window no longer opens by default
+                // if ( !GMCPWindows['Char.Vitals'] && GMCPWindows['Char.Vitals'] !== false ) {
+                //
+                //     GMCPWindows['Char.Vitals'] = new WinBox({ title: "Vitals",
+                //                                               mount: document.getElementById("vitals-bars"),
+                //                                               background: "#1c6b60",
+                //                                               border: 1,
+                //                                               x: window.innerWidth-300-63,//"right",
+                //                                               y: 0,
+                //                                               width:300,
+                //                                               height:20+40,
+                //                                               header: 20,
+                //                                               bottom: 60, // Limit how far down it can go. This affects docking the minimized window.
+                //                                               onclose: force => { GMCPWindows['Char.Vitals'] = false; return false; },
+                //                                             });
+                // }
 
                 if ( GMCPWindows['Char.Vitals'] === false ) {
                     return;

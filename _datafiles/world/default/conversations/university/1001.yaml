@@ -1,0 +1,6 @@
+- 
+  Supported:
+    "djd": ["djd"]
+  Conversation:
+    - ["#1 sayto #2 Welcome to your quest! The wheelie chairs are the key to freedom."]
+    - ["#1 emote bounces excitedly on the skateboard"] 

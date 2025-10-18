@@ -1,0 +1,20 @@
+mobid: 1009
+zone: University
+itemdropchance: 0
+hostile: false
+groups: 
+  - university-npc
+idlecommands:
+  - say Dang. It's so hot down here.
+  - say It taaakes twoooooo
+  - say That's a new combo for me! Yo, sometimes it's hard to remember how to play, right?
+  - emote pops a wicked ollie into a power slide
+  - emote blinks unsettlingly
+activitylevel: 20
+character:
+  name: mutant gecko
+  description: A five-foot tall gecko. Slimy skin and scales. Sticky feet and gigantic eyes that blink in a way that unsettles you to your core.
+  raceid: 1
+  level: 5
+  alignment: 30
+  gold: 0 

@@ -4,7 +4,7 @@ When your hitpoints fall to zero or less, you'll drop to the ground and begin
 to bleed out. While bleeding out, each round you'll fall more and more into 
 the negative range.
 
-Once you reach -10 hitpoints, you will die!
+Once you reach -1 hitpoints, you will die!
 
 Dying can have many consequences - you can drop some of your gear or lose some 
 of your experience points.

@@ -1,0 +1,8 @@
+itemid: 30229
+name: box
+namesimple: box
+description: a locked box with a slot on the lid. It's waiting for your thoughts.
+type: object
+subtype: usable
+uses: 1
+value: 100 
